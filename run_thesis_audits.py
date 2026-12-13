@@ -30,6 +30,8 @@ Kapsam (tez bolum referanslariyla):
   - tarama_yonu_denetimi.py          : hedefin tarama yonu heterojenliginin basarima etkisi (yalnizca ters tarama; tarama yonu kovaryati) (Bolum 5.7)
   - birincil_r2_bootstrap.py         : holdout R2/MAE/RMSE icin DOI-kumeli bootstrap %95 araliklari (Bolum 4.2)
   - kat_atamasi_denetimi.py          : GroupKFold kat atamasinin ortama duyarliligi; arsiv/kararli atama, CatBoost-HistGBM farkinin atamaya ve surume bagliligi, zenginlestirmenin bag duyarliligi (Bolum 3.15, 4.2, 4.6)
+  - aday_katman_denetimli_liste.py   : katman sirasi denetimli birincil aday listesi; destek, yigin dizilimi mimari etiketiyle uyumlu egitim kayitlarindan sayilir (Bolum 3.12, 4.5)
+  - doi_eksik_alt_kume_olcutleri.py  : DOI'si eksik 201 kaydin holdout alt kume olcutleri (Bolum 4.1, 4.2)
 
 Bir denetim basarisiz olursa (cikis kodu != 0) calisma durur.
 """
@@ -64,6 +66,8 @@ AUDITS = [
     "tarama_yonu_denetimi.py",
     "birincil_r2_bootstrap.py",
     "kat_atamasi_denetimi.py",
+    "aday_katman_denetimli_liste.py",
+    "doi_eksik_alt_kume_olcutleri.py",
 ]
 
 
