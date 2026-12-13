@@ -5,6 +5,8 @@ R2 ~ 1,00 beklenir; tez Tablo 4.4'te gozlenen 0,937'dir. Okuyucu bu farki "demek
 kolonlari tam sizinti degil" diye okuyabilir ve Deney B'nin gucu zayiflar. Gercek neden
 modelleme tarafinda olmalidir: agac topluluklari CARPIMSAL iliskileri eksenlere paralel
 bolmelerle ancak yaklasik temsil eder.
+Not: kod Pin'i (JV_light_intensity) kullanmaz. Voc x Jsc x FF carpimi (V, mA/cm2, kesir)
+yalnizca Pin = 100 mW/cm2 olan olcumlerde yuzde PCE'ye esittir.
 
 Bu betik hipotezi dogrudan sinar: ayni uc degiskenin CARPIMI tek bir turetilmis ozellik
 olarak verilirse agac modeli iliskiyi tek bolmede yakalayabilir ve R2 1,00'e yaklasmalidir.
@@ -15,7 +17,7 @@ kayitlarda R2 ~ 1'dir. Kaynak dagilimi 'ozdeslik_*' ciktilarinda (tez Bolum 4.3)
 Kurulumlar (hepsi 5 kat DOI-grup CV, CatBoost):
   1. sizinti-guvenli (taban)                      -> tez 0,410
   2. + Voc, Jsc, FF ayri ayri                     -> tez 0,937
-  3. + yalnizca carpim (Voc*Jsc*FF/100)           -> hipotez: ~1,00
+  3. + yalnizca carpim (Voc*Jsc*FF; FF kesir)     -> hipotez: ~1,00
   4. + carpim ve uc degisken birlikte
 
 Girdi : data/raw/...csv

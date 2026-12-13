@@ -4,6 +4,8 @@ yariplari uzerinden hesaplanir.
 
 Iyon yariplari (efektif, Angstrom):
 - Inorganik iyonlar: Shannon (1976) efektif iyonik yariplari.
+  Istisna: Shannon (1976) alti koordinasyonlu Sn(II) icin deger vermez (Travis vd., 2016,
+  Tablo 1, dipnot c); R_B'deki 1,10 Angstrom yaklasik model girdisidir (tez Bolum 3.17).
 - Molekuler katyonlar (MA, FA): Kieslich, Sun & Cheetham (2014) efektif yariplari.
 - Halid perovskitlere tolerans faktoru uygulamasi: Travis vd. (2016).
 - Tau faktoru: Bartel vd. (2019), n_A = 1 (halid perovskit A-site +1).
