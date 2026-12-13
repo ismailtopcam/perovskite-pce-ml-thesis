@@ -1,0 +1,59 @@
+{
+  "stage": "aday_katman_denetimli_liste",
+  "timestamp_utc": "2026-12-13T23:23:00+00:00",
+  "seed": 42,
+  "target": "JV_default_PCE",
+  "group_col": "Ref_DOI_number",
+  "onehot_top_n": 15,
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "yok",
+    "lightgbm": "yok",
+    "catboost": "yok",
+    "shap": "yok"
+  },
+  "git": {
+    "commit": "4f63e50a437b1830c1a316894f24371df7a171cb",
+    "dirty": true
+  },
+  "metrics": {
+    "birincil_kural": "tum_uclular",
+    "esik_N": 5,
+    "n_birincil_aday": 378,
+    "girdi_sha256": {
+      "data/raw/Perovskite_database_content_all_data.csv": "da66a634e9106e58ce4d012558d468bc2f19b95987f149fb9c5d208d363ea67a",
+      "data/processed/model_ready_dataset.csv": "3c42a5433261ecdd5ba3701eba2fb0889025069f6ec0ed359c3f1706ca9c82c9",
+      "outputs/candidates_full/candidate_predictions.csv": "256834eefa7fe4a80ef0dafdedb8f5bdc13ca545294cd96ffcff76f124b9962d",
+      "outputs/robustness/aday_tahminleri_4model.csv": "183640c01eb6ca87652c2e49c89d42a9a3b7f1ff31457720788bb0bc9bf2c491",
+      "outputs/candidates_full/triple_cooccurrence.csv": "bf5ace5c1d9f6722099e5866a57454d8bfacee1a8ccef78eece4d0ca674c4925",
+      "outputs/candidates_full/triple_doi_support.csv": "46cee38d1c668e3d3b01678b789c86025f5ed6daef67154fa6e3f0a080f23d97",
+      "outputs/robustness/aday_mimari_yigin_tutarliligi.json": "4cd4a03f9d9f629889e8883781e1fb3cc7a1560c03c60b5596386233bbea74d0",
+      "outputs/candidates_full/candidates_compat_N5.csv": "75ac3afa0979977ff6ea9f612187546dcb75f1324de7c29cf0f62f3815c07eec",
+      "outputs/candidates_full/top30_compat_N5.csv": "495a9e5ac7900c1bb2b00b156f68eed187c2e39fca7f5bf6680549f4c0e7b45a",
+      "outputs/candidates_full/top30_diverse.csv": "f9274fb339e287bbba5130dba8606ed654359f97aa4b1990c9079a5caa9e03aa"
+    }
+  },
+  "outputs": [
+    "outputs/candidates_full/triple_katman_denetimi.csv",
+    "outputs/candidates_full/candidates_katman_bayraklari.csv",
+    "outputs/candidates_full/candidates_compat_N5_katman.csv",
+    "outputs/candidates_full/top30_compat_N5_katman.csv",
+    "outputs/candidates_full/primary_designation_katman.json",
+    "outputs/robustness/aday_katman_celisen_kayitlar.csv",
+    "outputs/robustness/aday_katman_denetimli_liste.json"
+  ],
+  "output_hashes": {
+    "outputs/candidates_full/triple_katman_denetimi.csv": "0e248cd8b0ecc3f163a3e523226d3b146f9aa7772a3e98a64de9dc9d7196244b",
+    "outputs/candidates_full/candidates_katman_bayraklari.csv": "b1a9a27e08c0fc64be1f0ecf10863faf8c4070d4c1b7faf177a03bef127e0537",
+    "outputs/candidates_full/candidates_compat_N5_katman.csv": "5dbdfa31fdcb12754d06d0ca07139883ddff22a9116af650ae56f7981d295b1e",
+    "outputs/candidates_full/top30_compat_N5_katman.csv": "f5afa5cb939c59aa7b800bd1c5d343972ea63f8f94380f5388cf47fad49da5a0",
+    "outputs/candidates_full/primary_designation_katman.json": "f94c2b1ba3fe634df7999789ab4d157858b7edd6d2bb4bb2952706ce365b7b05",
+    "outputs/robustness/aday_katman_celisen_kayitlar.csv": "497d7ca1095d6c780f6bcaca54d2c831dafb76f6e513ee55c7bd5bf06cfdeae3",
+    "outputs/robustness/aday_katman_denetimli_liste.json": "421133a496d02cb49a8f58049b3257a3e0a8e3f3e9cf5a69e318cbffd3297ba8"
+  }
+}
