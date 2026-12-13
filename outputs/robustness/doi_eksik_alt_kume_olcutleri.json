@@ -1,0 +1,53 @@
+{
+ "girdi": "outputs/v4/best_model_holdout_predictions.csv",
+ "yontem": "Arsivlenmis holdout tahminlerinden alt kume olcutleri; model kosulmaz. DOI'si eksik kayitlar DOI == 'unknown_doi' olan satirlardir. R2 her alt kumede o alt kumenin kendi ortalamasina gore hesaplanir; hata = tahmin - olculen.",
+ "capraz_kontrol": {
+  "birincil_r2_bootstrap_nokta_R2": 0.393612,
+  "tam_kume_R2_6_ondalik": 0.393612,
+  "doi_grup_dogrulama_n_doi_missing": 201
+ },
+ "n_doi_eksik_temiz_kume": 201,
+ "test_kumesi": {
+  "n": 8355,
+  "R2": 0.3936119908292972,
+  "MAE": 3.1503304614401264,
+  "RMSE": 4.10289571888505,
+  "ortalama_gercek": 11.80615844885027,
+  "ortalama_tahmin": 12.187491363915772,
+  "ortalama_hata_tahmin_eksi_gercek": 0.3813329150655036,
+  "kare_hata_toplami": 140646.00865477827
+ },
+ "doi_olan_test_kayitlari": {
+  "n": 8154,
+  "R2": 0.4088506968138439,
+  "MAE": 3.1228104425409806,
+  "RMSE": 4.067472031673426,
+  "ortalama_gercek": 11.82089941625509,
+  "ortalama_tahmin": 12.1064942607546,
+  "ortalama_hata_tahmin_eksi_gercek": 0.2855948444995105,
+  "kare_hata_toplami": 134902.45645174498
+ },
+ "doi_eksik_test_kayitlari": {
+  "n": 201,
+  "R2": -0.5678759998901082,
+  "MAE": 4.266739586333822,
+  "RMSE": 5.3455482957555525,
+  "ortalama_gercek": 11.2081592039801,
+  "ortalama_tahmin": 15.473314145886937,
+  "ortalama_hata_tahmin_eksi_gercek": 4.265154941906837,
+  "kare_hata_toplami": 5743.552203033274
+ },
+ "doi_eksik_kayit_payi": 0.02405745062836625,
+ "doi_eksik_kare_hata_payi": 0.04083693705898951,
+ "R2_farki_doi_olan_eksi_tam": 0.015238705984546685,
+ "test_en_buyuk_iki_grup": [
+  [
+   "unknown_doi",
+   201
+  ],
+  [
+   "10.1016/j.xcrp.2024.102058",
+   127
+  ]
+ ]
+}

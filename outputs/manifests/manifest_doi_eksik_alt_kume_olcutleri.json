@@ -1,0 +1,39 @@
+{
+  "stage": "doi_eksik_alt_kume_olcutleri",
+  "timestamp_utc": "2026-12-13T23:23:00+00:00",
+  "seed": 42,
+  "target": "JV_default_PCE",
+  "group_col": "Ref_DOI_number",
+  "onehot_top_n": 15,
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "yok",
+    "lightgbm": "yok",
+    "catboost": "yok",
+    "shap": "yok"
+  },
+  "git": {
+    "commit": "4f63e50a437b1830c1a316894f24371df7a171cb",
+    "dirty": true
+  },
+  "metrics": {
+    "n_test": 8355,
+    "n_doi_eksik": 201,
+    "girdi_sha256": {
+      "outputs/v4/best_model_holdout_predictions.csv": "4b6a73da62ba0e8974716c13c5a514cb960375f41ef4476a229955329a1a33a1",
+      "outputs/robustness/birincil_r2_bootstrap.json": "aeecb401d94c3b8a2887a72d097aed83d696113d88585f42425fc16c4f813ec2",
+      "outputs/robustness/doi_grup_dogrulama.json": "b10e9255cdf01c718ac9c73d8dcb5fbf26da3d1a094769892ffd3fc6635ab300"
+    }
+  },
+  "outputs": [
+    "outputs/robustness/doi_eksik_alt_kume_olcutleri.json"
+  ],
+  "output_hashes": {
+    "outputs/robustness/doi_eksik_alt_kume_olcutleri.json": "e1b7f151a0e609e5a652f2220ee56cb398def03ebfb219c113e51f4d3a561aec"
+  }
+}
