@@ -1,0 +1,19 @@
+{
+  "primary_candidate_list": "candidates_compat_N5_katman.csv",
+  "primary_top30": "top30_compat_N5_katman.csv",
+  "support_threshold_N": 5,
+  "layer_order_rule": "tum_uclular",
+  "n_primary_candidates": 378,
+  "primary_top_predicted_pce": 17.93,
+  "alternative_rule": {
+    "layer_order_rule": "iki_uclu",
+    "n_candidates": 420,
+    "top30_identical_to_primary": true
+  },
+  "supersedes": "primary_designation.json (v0.4.0-v0.4.1; candidates_compat_N5.csv, 504 aday)",
+  "sensitivity_layers": [
+    "candidates_compat_N5.csv (onceki birincil liste; etiket destegi N>=5, 504 aday)",
+    "candidate_predictions.csv (filtresiz tam enumerasyon)",
+    "top30_diverse.csv (cesitlendirilmis, filtresiz)"
+  ]
+}

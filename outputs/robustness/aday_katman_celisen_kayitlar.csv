@@ -1,0 +1,19 @@
+arch,ETL,HTL,doi,n_kayit,pce_min,pce_max,yigin
+nip,PCBM_60,PEDOT_PSS,10.1007/s40843-015-0102-x,1,10.3,10.3,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+nip,PCBM_60,PEDOT_PSS,10.1016/j.orgel.2015.05.028,18,6.15,13.49,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+nip,PCBM_60,PEDOT_PSS,10.1016/j.solmat.2017.08.010,4,10.94,14.56,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ag
+nip,PCBM_60,PEDOT_PSS,10.1021/acsnano.5b03687,5,7.04,12.14,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ag ;; SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al ;; SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Au ;; SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca ;; SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Cr2O3:Cr
+nip,PCBM_60,PEDOT_PSS,10.1038/srep06953,2,3.63,9.74,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+nip,PCBM_60,PEDOT_PSS,10.1039/c5ta06398a,1,1.2,1.2,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca | Al
+nip,PCBM_60,PEDOT_PSS,10.1039/c7ra11286f,7,8.4,10.4,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+pin,PCBM_60,Spiro_MeOTAD,10.1021/acsenergylett.6b00455,2,11.7,12.6,SLG | FTO | PCBM-60 | Perovskite | Spiro-MeOTAD | Ag
+pin,SnO2_np,Spiro_MeOTAD,10.1002/solr.201900191,3,16.1,17.7,SLG | FTO | SnO2-np | Perovskite | Spiro-MeOTAD | Au
+pin,SnO2_np,Spiro_MeOTAD,10.1007/s40820-020-0379-5,1,16.83,16.83,SLG | FTO | SnO2-np | Perovskite | Spiro-MeOTAD | Au
+pin,SnO2_np,Spiro_MeOTAD,10.1016/j.joule.2018.10.025,2,19.12,19.3,SLG | ITO | SnO2-np | Perovskite | Spiro-MeOTAD | Au
+pin,SnO2_np,Spiro_MeOTAD,10.1039/c9ra06363c,4,10.91,13.34,SLG | FTO | SnO2-np | Perovskite | Spiro-MeOTAD | Au
+pin,TiO2_c___TiO2_mp,PEDOT_PSS,10.1016/j.orgel.2017.06.023,2,0.02,6.9,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PEDOT:PSS | ITO | SLG
+pin,TiO2_c___TiO2_mp,PTAA,10.1021/acsami.9b19121,1,17.62,17.62,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PTAA | Au
+pin,TiO2_c___TiO2_mp,Spiro_MeOTAD,10.1002/cptc.201900245,2,20.4,20.4,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+pin,TiO2_c___TiO2_mp,Spiro_MeOTAD,10.1021/acsaem.9b01692,1,17.58,17.58,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+pin,TiO2_c___TiO2_mp,Spiro_MeOTAD,10.1038/nnano.2014.181,9,11.25,17.01,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+pin,TiO2_c___TiO2_mp,Spiro_MeOTAD,10.1039/c5ra11771b,3,2.23,4.86,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag-nw

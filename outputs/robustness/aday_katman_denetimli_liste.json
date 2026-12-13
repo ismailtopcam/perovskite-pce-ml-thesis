@@ -1,0 +1,548 @@
+{
+ "birincil_kural": "tum_uclular",
+ "esik_N": 5,
+ "yontem": {
+  "siniflama": "aday_mimari_yigin_tutarliligi.siniflandir(Cell_stack_sequence, ETL_stack_sequence, HTL_stack_sequence); sinif: nip_sirali | pin_sirali | belirsiz",
+  "uyumlu": "sinif, mimari etiketinin bekledigi sinifla ayni (arch_nip -> nip_sirali; arch_pin -> pin_sirali)",
+  "belirsiz": "sinif 'belirsiz'; belirsiz kayit uyumlu sayilmaz",
+  "celisen": "uyumlu ve belirsiz disinda kalan kayitlar",
+  "destek_tanimlari": {
+   "etiket": "etiket destegi (uclunun egitim bolmesindeki kayit sayisi) >= N; arsivdeki tanim",
+   "iki_uclu": "etiket tanimi; ayrica (pin, SnO2_np, Spiro_MeOTAD) ve (pin, TiO2_c___TiO2_mp, Spiro_MeOTAD) ucluleri cikarilir",
+   "tum_uclular": "katman sirasi etiketle uyumlu kayit sayisi >= N; ayni olcut 18 uclunun hepsine uygulanir"
+  },
+  "siralama": "Predicted_PCE azalan; esit puanda A, B, X, arch, ETL, HTL artan; kararli siralama (mergesort)",
+  "cesitlendirme": "sirali listede A, B, X ve HTL'si ayni olan adaylardan ilki (en yuksek puanli) tutulur",
+  "adim_sirasi": [
+   "destek suzgeci",
+   "katman sirasi denetimi",
+   "puana gore siralama",
+   "cesitlendirme"
+  ],
+  "duzeltme_notu": "Liste, v0.4.1 listesinin sonuclari gorulduktan sonra duzeltilmistir.",
+  "onceki_birincil_liste": "v0.4.0-v0.4.1 listesi (candidates_compat_N5.csv, 504 aday) arsivde degismeden durur ve onceki birincil listedir.",
+  "model": "Model egitilmez; aday puanlari arsiv dosyalarindan okunur."
+ },
+ "hizalama": {
+  "n_ham": 43398,
+  "n_temiz": 41485,
+  "en_buyuk_PCE_farki": 0.0,
+  "mimari_etiketi_esit": true
+ },
+ "egitim_bolmesi": {
+  "n_kayit": 33130,
+  "n_test": 8355,
+  "n_doi": 5882,
+  "sinif_dagilimi": {
+   "nip_sirali": 22854,
+   "pin_sirali": 9955,
+   "belirsiz": 321
+  },
+  "kural_dagilimi": {
+   "onceki_katman_ETL": 22319,
+   "onceki_katman_HTL": 9619,
+   "sonraki_katman_ETL": 289,
+   "sonraki_katman_HTL": 274,
+   "onceki_blok_ETL": 261,
+   "yigin_bos": 237,
+   "onceki_blok_HTL": 47,
+   "perovskite_katmani_yok": 33,
+   "onceki_katman_hem_ETL_hem_HTL": 30,
+   "eslesme_yok": 17,
+   "perovskite_ilk_katman": 4
+  }
+ },
+ "arsiv_capraz_kontrol": {
+  "uclu_kayit_sayilari_18_18": true,
+  "uclu_doi_sayilari_18_18": true,
+  "iki_uclu_arsiv_json": [
+   [
+    "pin / SnO2-np / Spiro-MeOTAD",
+    10,
+    4
+   ],
+   [
+    "pin / TiO2-c | TiO2-mp / Spiro-MeOTAD",
+    15,
+    4
+   ]
+  ],
+  "catboost_puan_farki_en_buyuk": 0.0,
+  "etiket_kurali_arsiv_504_ve_ilk30_ayni": true
+ },
+ "uclu_ozeti": {
+  "toplam_celisen_kayit_18_uclu": 68,
+  "toplam_celisen_kayit_etiket_destekli_uclulerde": 63,
+  "toplam_belirsiz_kayit_18_uclu": 72,
+  "celisen_kaydi_olan_ucluler": [
+   {
+    "arch": "nip",
+    "ETL": "PCBM_60",
+    "HTL": "PEDOT_PSS",
+    "egitim_kayit_sayisi": 39,
+    "uyumlu_kayit": 1,
+    "celisen_kayit": 38,
+    "celisen_doi": 7
+   },
+   {
+    "arch": "pin",
+    "ETL": "TiO2_c___TiO2_mp",
+    "HTL": "Spiro_MeOTAD",
+    "egitim_kayit_sayisi": 15,
+    "uyumlu_kayit": 0,
+    "celisen_kayit": 15,
+    "celisen_doi": 4
+   },
+   {
+    "arch": "pin",
+    "ETL": "SnO2_np",
+    "HTL": "Spiro_MeOTAD",
+    "egitim_kayit_sayisi": 10,
+    "uyumlu_kayit": 0,
+    "celisen_kayit": 10,
+    "celisen_doi": 4
+   },
+   {
+    "arch": "pin",
+    "ETL": "PCBM_60",
+    "HTL": "Spiro_MeOTAD",
+    "egitim_kayit_sayisi": 2,
+    "uyumlu_kayit": 0,
+    "celisen_kayit": 2,
+    "celisen_doi": 1
+   },
+   {
+    "arch": "pin",
+    "ETL": "TiO2_c___TiO2_mp",
+    "HTL": "PEDOT_PSS",
+    "egitim_kayit_sayisi": 2,
+    "uyumlu_kayit": 0,
+    "celisen_kayit": 2,
+    "celisen_doi": 1
+   },
+   {
+    "arch": "pin",
+    "ETL": "TiO2_c___TiO2_mp",
+    "HTL": "PTAA",
+    "egitim_kayit_sayisi": 1,
+    "uyumlu_kayit": 0,
+    "celisen_kayit": 1,
+    "celisen_doi": 1
+   }
+  ],
+  "etiket_destekli_olup_tum_uclular_kuralinda_dusenler": [
+   "nip/PCBM_60/PEDOT_PSS",
+   "pin/TiO2_c___TiO2_mp/Spiro_MeOTAD",
+   "pin/SnO2_np/Spiro_MeOTAD"
+  ]
+ },
+ "siralama": {
+  "n_esit_puan_cifti": 0,
+  "en_kucuk_ardisik_fark": 9.204112174643342e-07
+ },
+ "kurallar": {
+  "etiket": {
+   "n_uclu": 12,
+   "n_aday": 504,
+   "tavan": 17.92624698763897,
+   "n_cesitlendirilmis": 126,
+   "ilk30": {
+    "arch": {
+     "nip": 22,
+     "pin": 8
+    },
+    "ETL": {
+     "SnO2_np": 30
+    },
+    "HTL": {
+     "PTAA": 15,
+     "Spiro_MeOTAD": 15
+    },
+    "A": {
+     "FA0.85_MA0.15": 7,
+     "FA0.8_MA0.1_Cs0.1": 6,
+     "FA0.83_Cs0.17": 5,
+     "Cs0.2_FA0.8": 5,
+     "MA": 3,
+     "MA0.9_Cs0.1": 3,
+     "FA": 1
+    },
+    "B": {
+     "Pb": 29,
+     "Pb0.5_Sn0.5": 1
+    },
+    "X": {
+     "I": 14,
+     "I0.83_Br0.17": 10,
+     "I0.6_Br0.4": 6
+    }
+   },
+   "ilk10": {
+    "arch": {
+     "pin": 6,
+     "nip": 4
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "HTL": {
+     "Spiro_MeOTAD": 6,
+     "PTAA": 4
+    },
+    "A": {
+     "FA0.85_MA0.15": 5,
+     "FA0.8_MA0.1_Cs0.1": 5
+    },
+    "B": {
+     "Pb": 10
+    },
+    "X": {
+     "I": 4,
+     "I0.83_Br0.17": 4,
+     "I0.6_Br0.4": 2
+    }
+   },
+   "ilk30_medyan": 16.479496066289652,
+   "ilk30_en_dusuk": 15.686875647726067,
+   "top30_compat_N5_ile_ortak": {
+    "ilk10": 10,
+    "ilk30": 30
+   },
+   "top30_diverse_ile_ortak": {
+    "ilk10": 6,
+    "ilk30": 14
+   }
+  },
+  "iki_uclu": {
+   "n_uclu": 10,
+   "n_aday": 420,
+   "tavan": 17.92624698763897,
+   "n_cesitlendirilmis": 126,
+   "ilk30": {
+    "arch": {
+     "nip": 30
+    },
+    "ETL": {
+     "SnO2_np": 30
+    },
+    "HTL": {
+     "PTAA": 17,
+     "Spiro_MeOTAD": 13
+    },
+    "A": {
+     "FA0.85_MA0.15": 7,
+     "FA0.8_MA0.1_Cs0.1": 6,
+     "FA0.83_Cs0.17": 6,
+     "Cs0.2_FA0.8": 6,
+     "MA": 2,
+     "MA0.9_Cs0.1": 2,
+     "FA": 1
+    },
+    "B": {
+     "Pb": 29,
+     "Pb0.5_Sn0.5": 1
+    },
+    "X": {
+     "I": 12,
+     "I0.83_Br0.17": 10,
+     "I0.6_Br0.4": 8
+    }
+   },
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "HTL": {
+     "Spiro_MeOTAD": 6,
+     "PTAA": 4
+    },
+    "A": {
+     "FA0.85_MA0.15": 5,
+     "FA0.8_MA0.1_Cs0.1": 5
+    },
+    "B": {
+     "Pb": 10
+    },
+    "X": {
+     "I": 4,
+     "I0.83_Br0.17": 4,
+     "I0.6_Br0.4": 2
+    }
+   },
+   "ilk30_medyan": 16.479496066289652,
+   "ilk30_en_dusuk": 15.626318084832,
+   "top30_compat_N5_ile_ortak": {
+    "ilk10": 4,
+    "ilk30": 22
+   },
+   "top30_diverse_ile_ortak": {
+    "ilk10": 0,
+    "ilk30": 7
+   }
+  },
+  "tum_uclular": {
+   "n_uclu": 9,
+   "n_aday": 378,
+   "tavan": 17.92624698763897,
+   "n_cesitlendirilmis": 126,
+   "ilk30": {
+    "arch": {
+     "nip": 30
+    },
+    "ETL": {
+     "SnO2_np": 30
+    },
+    "HTL": {
+     "PTAA": 17,
+     "Spiro_MeOTAD": 13
+    },
+    "A": {
+     "FA0.85_MA0.15": 7,
+     "FA0.8_MA0.1_Cs0.1": 6,
+     "FA0.83_Cs0.17": 6,
+     "Cs0.2_FA0.8": 6,
+     "MA": 2,
+     "MA0.9_Cs0.1": 2,
+     "FA": 1
+    },
+    "B": {
+     "Pb": 29,
+     "Pb0.5_Sn0.5": 1
+    },
+    "X": {
+     "I": 12,
+     "I0.83_Br0.17": 10,
+     "I0.6_Br0.4": 8
+    }
+   },
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "HTL": {
+     "Spiro_MeOTAD": 6,
+     "PTAA": 4
+    },
+    "A": {
+     "FA0.85_MA0.15": 5,
+     "FA0.8_MA0.1_Cs0.1": 5
+    },
+    "B": {
+     "Pb": 10
+    },
+    "X": {
+     "I": 4,
+     "I0.83_Br0.17": 4,
+     "I0.6_Br0.4": 2
+    }
+   },
+   "ilk30_medyan": 16.479496066289652,
+   "ilk30_en_dusuk": 15.626318084832,
+   "top30_compat_N5_ile_ortak": {
+    "ilk10": 4,
+    "ilk30": 22
+   },
+   "top30_diverse_ile_ortak": {
+    "ilk10": 0,
+    "ilk30": 7
+   }
+  }
+ },
+ "iki_kuralin_ilk30u_ayni": true,
+ "dort_model": {
+  "CatBoost": {
+   "catboost_ile_ortak_ilk10": 10,
+   "catboost_ile_ortak_ilk30": 30,
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "B": {
+     "Pb": 10
+    }
+   }
+  },
+  "HistGBM": {
+   "catboost_ile_ortak_ilk10": 9,
+   "catboost_ile_ortak_ilk30": 25,
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "B": {
+     "Pb": 10
+    }
+   }
+  },
+  "XGBoost": {
+   "catboost_ile_ortak_ilk10": 8,
+   "catboost_ile_ortak_ilk30": 26,
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "B": {
+     "Pb": 10
+    }
+   }
+  },
+  "LightGBM": {
+   "catboost_ile_ortak_ilk10": 8,
+   "catboost_ile_ortak_ilk30": 24,
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "B": {
+     "Pb": 10
+    }
+   }
+  },
+  "ortalama_4model": {
+   "catboost_ile_ortak_ilk10": 9,
+   "catboost_ile_ortak_ilk30": 27,
+   "ilk10": {
+    "arch": {
+     "nip": 10
+    },
+    "ETL": {
+     "SnO2_np": 10
+    },
+    "B": {
+     "Pb": 10
+    }
+   }
+  }
+ },
+ "dort_model_ozet": {
+  "dort_modelde_ortak_ilk10": 8,
+  "dort_modelde_ortak_ilk30": 18,
+  "ortak_ilk10_adaylar": [
+   "FA0.85_MA0.15|Pb|I0.83_Br0.17|nip|SnO2_np|PTAA",
+   "FA0.85_MA0.15|Pb|I0.83_Br0.17|nip|SnO2_np|Spiro_MeOTAD",
+   "FA0.85_MA0.15|Pb|I|nip|SnO2_np|PTAA",
+   "FA0.85_MA0.15|Pb|I|nip|SnO2_np|Spiro_MeOTAD",
+   "FA0.8_MA0.1_Cs0.1|Pb|I0.83_Br0.17|nip|SnO2_np|PTAA",
+   "FA0.8_MA0.1_Cs0.1|Pb|I0.83_Br0.17|nip|SnO2_np|Spiro_MeOTAD",
+   "FA0.8_MA0.1_Cs0.1|Pb|I|nip|SnO2_np|PTAA",
+   "FA0.8_MA0.1_Cs0.1|Pb|I|nip|SnO2_np|Spiro_MeOTAD"
+  ],
+  "catboost_ilk10_da_olup_ortak_olmayan_siralar": [
+   8,
+   10
+  ],
+  "ilk10_modeller_arasi_std_ortalama": 0.26736715581046266,
+  "ilk10_modeller_arasi_std_en_buyuk": 0.4661461695555593,
+  "ilk10_catboost_aciklik": 0.7865065684238886
+ },
+ "esik_duyarliligi": {
+  "etiket": {
+   "N>=1": {
+    "n_uclu": 16,
+    "destekli_aday": 672,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 28
+   },
+   "N>=3": {
+    "n_uclu": 13,
+    "destekli_aday": 546,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=5": {
+    "n_uclu": 12,
+    "destekli_aday": 504,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=10": {
+    "n_uclu": 11,
+    "destekli_aday": 462,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   }
+  },
+  "iki_uclu": {
+   "N>=1": {
+    "n_uclu": 14,
+    "destekli_aday": 588,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 26
+   },
+   "N>=3": {
+    "n_uclu": 11,
+    "destekli_aday": 462,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=5": {
+    "n_uclu": 10,
+    "destekli_aday": 420,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=10": {
+    "n_uclu": 9,
+    "destekli_aday": 378,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   }
+  },
+  "tum_uclular": {
+   "N>=1": {
+    "n_uclu": 11,
+    "destekli_aday": 462,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=3": {
+    "n_uclu": 10,
+    "destekli_aday": 420,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=5": {
+    "n_uclu": 9,
+    "destekli_aday": 378,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   },
+   "N>=10": {
+    "n_uclu": 8,
+    "destekli_aday": 336,
+    "tahmin_tavani": 17.92624698763897,
+    "ilk30_N5_ortusme_cesitlendirilmis": 30,
+    "ilk30_N5_ortusme_cesitlendirmesiz": 30
+   }
+  }
+ }
+}
