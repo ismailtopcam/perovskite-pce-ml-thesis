@@ -1,0 +1,38 @@
+{
+  "stage": "ref_id_denetimi",
+  "timestamp_utc": "2026-12-14T01:34:09+00:00",
+  "seed": 42,
+  "target": "JV_default_PCE",
+  "group_col": "Ref_DOI_number",
+  "onehot_top_n": 15,
+  "versions": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "xgboost": "yok",
+    "lightgbm": "yok",
+    "catboost": "yok",
+    "shap": "yok"
+  },
+  "git": {
+    "commit": "46044e91beeb57a47b419733c707f7f902282b4f",
+    "dirty": true
+  },
+  "metrics": {
+    "n_ham": 43398,
+    "n_temiz": 41485,
+    "ref_id_ayri_deger_ham": 43398,
+    "girdi_sha256": {
+      "data/raw/Perovskite_database_content_all_data.csv": "da66a634e9106e58ce4d012558d468bc2f19b95987f149fb9c5d208d363ea67a"
+    }
+  },
+  "outputs": [
+    "outputs/robustness/ref_id_denetimi.json"
+  ],
+  "output_hashes": {
+    "outputs/robustness/ref_id_denetimi.json": "70ad288db7e63311dc15426a8d1efbe7566649757c2980d1e21a9de2dae11623"
+  }
+}

@@ -1,0 +1,97 @@
+{
+ "girdi": "data/raw/Perovskite_database_content_all_data.csv",
+ "yontem": "Ham dosyada ve temiz kumede (clean_rows + vectorize_dataframe; hat kodu) Ref_ID ve Ref_DOI_number kolonlarinin ayri deger sayilari. Kanonik DOI: perovskite_ml.utils.doi.normalize_doi. Model kosulmaz.",
+ "kapsam_siniri": "Sayim bu deponun ham dosyasina aittir; baska bir calismanin grup anahtarini nasil kurdugunu gostermez.",
+ "ham": {
+  "n_kayit": 43398,
+  "n_kolon": 410,
+  "Ref_ID": {
+   "n": 43398,
+   "dolu_kayit": 43398,
+   "ayri_deger": 43398,
+   "yinelenen_deger": 0,
+   "her_kayitta_farkli": true,
+   "tam_sayi": true,
+   "en_kucuk": 1,
+   "en_buyuk": 43771,
+   "dosya_sirasinda_artan": false,
+   "ardisik_fark_1_olan_kayit": 42182
+  },
+  "Ref_DOI_number": {
+   "n": 43398,
+   "dolu_kayit": 43112,
+   "bos_kayit": 286,
+   "ayri_deger_ham_dizgi": 7499,
+   "ayri_deger_kanonik": 7454,
+   "yayin_basina_kayit_kanonik": {
+    "grup_sayisi": 7454,
+    "en_buyuk_grup": 127,
+    "medyan_grup": 4.0,
+    "ortalama_grup": 5.7837402736785615,
+    "tek_kayitli_grup": 646,
+    "cok_kayitli_grup": 6808,
+    "cok_kayitli_gruplardaki_kayit": 42466
+   }
+  },
+  "capraz": {
+   "doi_dolu_kayit": 43112,
+   "yayin_basina_ayri_ref_id": {
+    "medyan": 4.0,
+    "ortalama": 5.7837402736785615,
+    "en_cok": 127
+   },
+   "ref_id_basina_ayri_yayin_en_cok": 1,
+   "birden_cok_ref_id_tasiyan_yayin": 6808,
+   "bu_yayinlardaki_kayit": 42466
+  },
+  "Ref_ID_ile_gruplama": {
+   "grup_sayisi": 43398,
+   "en_buyuk_grup": 1,
+   "medyan_grup": 1.0,
+   "ortalama_grup": 1.0,
+   "tek_kayitli_grup": 43398,
+   "cok_kayitli_grup": 0,
+   "cok_kayitli_gruplardaki_kayit": 0
+  }
+ },
+ "temiz": {
+  "n_kayit": 41485,
+  "Ref_ID": {
+   "n": 41485,
+   "dolu_kayit": 41485,
+   "ayri_deger": 41485,
+   "yinelenen_deger": 0,
+   "her_kayitta_farkli": true,
+   "tam_sayi": true,
+   "en_kucuk": 1,
+   "en_buyuk": 43771,
+   "dosya_sirasinda_artan": false,
+   "ardisik_fark_1_olan_kayit": 39864
+  },
+  "Ref_ID_ile_gruplama": {
+   "grup_sayisi": 41485,
+   "en_buyuk_grup": 1,
+   "medyan_grup": 1.0,
+   "ortalama_grup": 1.0,
+   "tek_kayitli_grup": 41485,
+   "cok_kayitli_grup": 0,
+   "cok_kayitli_gruplardaki_kayit": 0
+  },
+  "hat_anahtari_ile_gruplama": {
+   "grup_sayisi": 7353,
+   "en_buyuk_grup": 201,
+   "medyan_grup": 4.0,
+   "ortalama_grup": 5.641914864681082,
+   "tek_kayitli_grup": 681,
+   "cok_kayitli_grup": 6672,
+   "cok_kayitli_gruplardaki_kayit": 40804
+  },
+  "hat_anahtari": "Ref_DOI_number (kanonik; DOI'si eksik kayitlar tek grup: 'unknown_doi')",
+  "doi_eksik_kayit": 201
+ },
+ "sonuc": {
+  "ref_id_her_kayitta_farkli_ham": true,
+  "ref_id_her_kayitta_farkli_temiz": true,
+  "ref_id_ile_gruplamada_her_grup_tek_kayit_ham": true
+ }
+}
