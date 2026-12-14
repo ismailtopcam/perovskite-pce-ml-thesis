@@ -32,6 +32,7 @@ Kapsam (tez bolum referanslariyla):
   - kat_atamasi_denetimi.py          : GroupKFold kat atamasinin ortama duyarliligi; arsiv/kararli atama, CatBoost-HistGBM farkinin atamaya ve surume bagliligi, zenginlestirmenin bag duyarliligi (Bolum 3.15, 4.2, 4.6)
   - aday_katman_denetimli_liste.py   : katman sirasi denetimli birincil aday listesi; destek, yigin dizilimi mimari etiketiyle uyumlu egitim kayitlarindan sayilir (Bolum 3.12, 4.5)
   - doi_eksik_alt_kume_olcutleri.py  : DOI'si eksik 201 kaydin holdout alt kume olcutleri (Bolum 4.1, 4.2)
+  - ref_id_denetimi.py               : ham dosyada ve temiz kumede Ref_ID ve Ref_DOI_number kolonlarinin ayri deger sayilari; Ref_ID her kayitta farklidir (Bolum 5.5, Tablo 2.1)
 
 Bir denetim basarisiz olursa (cikis kodu != 0) calisma durur.
 """
@@ -68,6 +69,7 @@ AUDITS = [
     "kat_atamasi_denetimi.py",
     "aday_katman_denetimli_liste.py",
     "doi_eksik_alt_kume_olcutleri.py",
+    "ref_id_denetimi.py",
 ]
 
 
