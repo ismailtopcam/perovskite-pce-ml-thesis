@@ -294,6 +294,8 @@ Tez v138 ek denetimi — kök denetimi `ref_id_denetimi.py` — çıktısı (`ou
 
 Not: Depo geçmişi 17 Ekim 2026'da yalnızca commit üst verisi (yazar kimliği, mesaj sonundaki araç satırları) için yeniden yazılmıştır; ağaç içerikleri ve dosya özetleri değişmemiştir. Manifestler yeniden yazımdan önceki commit kimliğini (d6ce55f) kaydeder; bunun yeni karşılığı 6eba260, tezin atıf yaptığı v0.4.0 sürümünün eski kimliği f65ed93, yeni kimliği f2bf182'dir.
 
+Not: v0.4.2'nin sekiz commit'i 15 Aralık 2026'da, etiket atılmadan önce, yalnızca commit üst verisi (bulut oturumunun committer kimliği) için yeniden yazılmıştır. Yazar alanı, ileti, tarih, ağaç içerikleri ve dosya özetleri değişmemiştir. `manifest_ref_id_denetimi.json` dosyasının kaydettiği `46044e9` kimliğinin yeni karşılığı `65a2c18` commit'idir. GitHub'daki PR 1'in son commit'i (`aba6fb0`, CI koşu 61) yeniden yazımdan sonra `697630f` commit'ine karşılık gelir.
+
 ## Lisans ve atıf
 
 Bu deponun **MIT lisansı yalnızca kodu kapsar**. Perovskite Database verisi kendi
