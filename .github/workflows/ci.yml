@@ -1,6 +1,6 @@
 # Surekli entegrasyon: her push/PR'da birim testler kosulur.
-# Testler ham veri gerektirmez (sentetik veriyle calisir) ve hafif bagimlilik
-# kumesiyle (boosting kutuphaneleri olmadan) kosulur; Python 3.10 matrisi,
+# Testler ham veri gerektirmez (sentetik veri ve surum kontrolundeki ciktilarla calisir)
+# ve hafif bagimlilik kumesiyle (boosting kutuphaneleri olmadan) kosulur; Python 3.10 matrisi,
 # eski bir Python surumuyle uyumlulugu dolayli sinar; 3.14, tezde raporlanan
 # kosularin uretildigi surumdur.
 name: CI
