@@ -1,5 +1,9 @@
 """Model kayit defteri. sklearn modelleri her zaman; XGBoost/LightGBM/CatBoost
 kuruluysa eklenir, kurulu degilse zarafetle atlanir (ortamdan bagimsiz calisir)."""
+import json
+import warnings
+from pathlib import Path
+
 from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
@@ -36,3 +40,19 @@ def build_models(seed: int = 42) -> dict:
     except Exception as e:
         print(f"[models] CatBoost atlandi: {e.__class__.__name__}")
     return models
+
+def best_model(metadata_path, models: dict, fallback: str):
+    """Stage 3'un sectigi model: (ad, tahminci).
+
+    metadata.json yoksa ya da secilen model bu ortamda kurulu degilse `fallback` kullanilir
+    ve uyari verilir; sonuclarin baska bir modelle uretildigi gozden kacmaz."""
+    p = Path(metadata_path)
+    name = json.loads(p.read_text(encoding="utf-8"))["best_model"] if p.exists() else None
+    if name is None:
+        warnings.warn(f"{p.name} bulunamadi (once scripts/03 kosulmali); {fallback} kullaniliyor.", stacklevel=2)
+        name = fallback
+    elif name not in models:
+        warnings.warn(f"Stage 3'un sectigi model ({name}) bu ortamda kurulu degil; {fallback} kullaniliyor. "
+                      "Sonuclar tezdeki degerlerle karsilastirilamaz.", stacklevel=2)
+        name = fallback
+    return name, models[name]

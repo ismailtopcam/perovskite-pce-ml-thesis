@@ -2,6 +2,7 @@
 kartezyen carpimla enumere edilir -> aday sayisi tekrar uretilebilir.
 Her aday, modelin egitimde gordugu 77-ozellik formatina kodlanir."""
 import itertools
+import warnings
 import pandas as pd
 
 # --- Aday eksenleri (her biri belgeli) ---
@@ -32,9 +33,17 @@ HTL_LEVELS  = ["HTL_Spiro_MeOTAD", "HTL_PTAA", "HTL_PEDOT_PSS"]
 SOLV_LEVEL  = "solv_DMF__DMSO"   # baskin cozucu sistemi sabitlenir
 
 def enumerate_candidates(feature_names, band_gap, anneal_temp, anneal_time):
-    """Tum eksenlerin kartezyen carpimi. Donen: (recipes_df, encoded_df)."""
+    """Tum eksenlerin kartezyen carpimi. Donen: (recipes_df, encoded_df).
+
+    Modelin ozellikleri arasinda olmayan aday sutunlari kodlanamaz: o duzeyler modele
+    sifir olarak gider. Boyle bir sutun varsa uyari verilir."""
     recipes, rows = [], []
     feat_set = set(feature_names)
+    kompozisyon = [k for eksen in (A_LEVELS, B_LEVELS, X_LEVELS) for d in eksen.values() for k in d]
+    eksik = sorted(set(kompozisyon + ARCH_LEVELS + ETL_LEVELS + HTL_LEVELS + [SOLV_LEVEL]) - feat_set)
+    if eksik:
+        warnings.warn(f"Aday uzayinin su sutunlari modelin ozellikleri arasinda yok; sifir sayilir: {eksik}",
+                      stacklevel=2)
     for a, b, x, arch, etl, htl in itertools.product(
             A_LEVELS, B_LEVELS, X_LEVELS, ARCH_LEVELS, ETL_LEVELS, HTL_LEVELS):
         row = {f: 0.0 for f in feature_names}

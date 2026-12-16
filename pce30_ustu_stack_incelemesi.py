@@ -4,7 +4,13 @@ Girdi : data/processed/cleaned_dataset.csv
 Cikti : outputs/robustness/pce30_ustu_stack.csv + konsol ozeti
 Calistirma (repo kokunden): python pce30_ustu_stack_incelemesi.py
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from perovskite_ml.utils.doi import normalize_doi
 
 D = pd.read_csv("data/processed/cleaned_dataset.csv", low_memory=False,
                 usecols=lambda c: c in ["Ref_DOI_number", "JV_default_PCE", "Cell_architecture"])
@@ -12,12 +18,15 @@ pce = pd.to_numeric(D["JV_default_PCE"], errors="coerce")
 S = D[pce > 30].copy()
 S["JV_default_PCE"] = pce[pce > 30]
 
-# Stack bilgisi temiz sette tasinmadigindan ham veriden DOI+PCE ile eslenir
+# Stack bilgisi temiz sette tasinmadigindan ham veriden DOI+PCE ile eslenir. Temiz setteki DOI
+# kanoniktir; ham DOI de ayni islevle kanoniklestirilir (yoksa buyuk harfli ya da URL bicimli
+# bir ham DOI eslesmez ve yigin bos kalir).
 R = pd.read_csv("data/raw/Perovskite_database_content_all_data.csv", encoding="utf-8-sig",
                 low_memory=False,
                 usecols=["Ref_DOI_number", "JV_default_PCE", "Cell_stack_sequence",
                          "Perovskite_composition_long_form"])
 R["JV_default_PCE"] = pd.to_numeric(R["JV_default_PCE"], errors="coerce")
+R["Ref_DOI_number"] = R["Ref_DOI_number"].map(normalize_doi, na_action="ignore")
 S = S.merge(R, on=["Ref_DOI_number", "JV_default_PCE"], how="left") \
      .drop_duplicates(subset=["Ref_DOI_number", "JV_default_PCE"]) \
      .sort_values("JV_default_PCE", ascending=False)

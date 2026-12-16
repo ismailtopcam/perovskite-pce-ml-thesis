@@ -17,7 +17,7 @@ from sklearn.base import clone
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from perovskite_ml.config import load_config
-from perovskite_ml.models.registry import build_models
+from perovskite_ml.models.registry import best_model, build_models
 from perovskite_ml.validation.splits import holdout_split
 from perovskite_ml.explain.shap_analysis import (
     sample_for_shap, compute_shap_values, shap_importance, save_shap_plots)
@@ -43,10 +43,9 @@ def main():
         bundle = joblib.load(jp); model = bundle["model"]; best = bundle["best_name"]
         print(f"[stage5] best_model.joblib yuklendi: {best}")
     else:
-        meta = json.load(open(v4 / "metadata.json")) if (v4/"metadata.json").exists() else {"best_model":"CatBoost"}
-        best = meta["best_model"]
+        best, model = best_model(v4 / "metadata.json", build_models(seed), fallback="CatBoost")
         tr, te = holdout_split(X, y, groups, 0.2, seed)
-        model = clone(build_models(seed)[best]); model.fit(X.iloc[tr], y[tr])
+        model = clone(model); model.fit(X.iloc[tr], y[tr])
         print(f"[stage5] {best} yeniden egitildi")
 
     # SHAP hesap + siralama + grafikler (explain modulu)

@@ -1,5 +1,8 @@
 """enumerate_candidates cikti sozlesmesi: satir sayisi, sutun sirasi, kodlama dogrulugu."""
+import warnings
+
 import numpy as np
+import pytest
 
 from perovskite_ml.candidates.candidate_space import (
     A_LEVELS, ARCH_LEVELS, ETL_LEVELS, HTL_LEVELS, SOLV_LEVEL, axis_sizes,
@@ -40,9 +43,18 @@ def test_fixed_numeric_context():
     assert (enc["anneal_time"] == 20.0).all()
 
 
-def test_missing_feature_columns_are_ignored_gracefully():
-    # Modelde olmayan sutunlar (orn. arch_pin cikarildi) sessizce atlanir;
-    # kalan sema yine tam 756 satir uretir.
-    feats = [f for f in FEATURES if f != "arch_pin"]
-    _, enc = enumerate_candidates(feats, 1.6, 100.0, 20.0)
-    assert len(enc) == 756 and "arch_pin" not in enc.columns
+def test_missing_feature_columns_warn_and_are_skipped():
+    # Modelde olmayan aday sutunlari (orn. arch_pin cikarildi) kodlanamaz: uyari
+    # verilir, kalan sema yine tam 756 satir uretir.
+    feats = [f for f in FEATURES if f not in ("arch_pin", "A_Cs")]
+    with pytest.warns(UserWarning, match=r"\['A_Cs', 'arch_pin'\]"):
+        _, enc = enumerate_candidates(feats, 1.6, 100.0, 20.0)
+    assert len(enc) == 756 and list(enc.columns) == feats
+
+
+def test_full_schema_gives_no_warning():
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        enumerate_candidates(FEATURES, 1.6, 100.0, 20.0)
+        # band gap'siz model (bandgapsiz_aday_siralamasi.py) bilerek kurulur; uyari vermez
+        enumerate_candidates([f for f in FEATURES if f != "band_gap"], 1.6, 100.0, 20.0)

@@ -6,17 +6,17 @@ Girdi : data/processed/model_ready_dataset.csv
 Cikti : outputs/v4/validation_experiments.csv
 Calistirma: python scripts/04_validation_experiments.py
 """
-import sys, json
+import sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.base import clone
-from sklearn.model_selection import KFold, GroupKFold
+from sklearn.model_selection import KFold
 from sklearn.metrics import r2_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from perovskite_ml.config import load_config
-from perovskite_ml.models.registry import build_models
+from perovskite_ml.models.registry import best_model, build_models
 from perovskite_ml.data.load_data import load_raw
 from perovskite_ml.data.clean_data import clean_rows
 from perovskite_ml.features.composition import vectorize_dataframe
@@ -45,12 +45,9 @@ def main():
     groups = M[cfg["group_col"]].fillna("unknown_doi").astype(str).values
     X = M.drop(columns=[cfg["target"], cfg["group_col"]])
 
-    # en iyi modeli sec (Stage 3 metadata'sindan; yoksa HistGBM)
-    meta_path = outdir / "metadata.json"
-    best_name = json.load(open(meta_path))["best_model"] if meta_path.exists() else "HistGBM"
-    models = build_models(seed)
-    model = models.get(best_name, models["HistGBM"])
-    print(f"[stage4] Kullanilan model: {best_name if best_name in models else 'HistGBM'}")
+    # en iyi modeli sec (Stage 3 metadata'sindan; yoksa uyariyla HistGBM)
+    best_name, model = best_model(outdir / "metadata.json", build_models(seed), fallback="HistGBM")
+    print(f"[stage4] Kullanilan model: {best_name}")
 
     rows = []
 
@@ -84,6 +81,8 @@ def main():
             rows.append({"deney": "B_olcum_sonrasi", "ayar": f"leakage_ON (+{','.join(c.split('_')[-1] for c in have)})",
                          "R2_mean": leak_mean, "R2_std": leak_std})
             b_done = True
+        else:
+            print(f"[stage4] Deney B atlandi — ham CSV'de olcum sonrasi kolonlar yok: {LEAK_COLS}")
     except FileNotFoundError as e:
         # Ham CSV depoda dagitilmaz; yoksa yalnizca Deney B atlanir (A ve C etkilenmez).
         print(f"[stage4] Deney B atlandi — ham CSV bulunamadi: {e}")
