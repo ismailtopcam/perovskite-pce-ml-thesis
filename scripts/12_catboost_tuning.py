@@ -26,7 +26,7 @@ def main():
 
     M = pd.read_csv(ROOT / cfg["paths"]["processed_dir"] / "model_ready_dataset.csv", low_memory=False)
     y = M[tgt].values
-    g = M[gcol].fillna("u").astype(str).values
+    g = M[gcol].fillna("unknown_doi").astype(str).values
     X = M.drop(columns=[tgt, gcol])
 
     try:

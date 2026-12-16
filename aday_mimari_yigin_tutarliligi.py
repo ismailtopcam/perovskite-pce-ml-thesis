@@ -16,7 +16,7 @@ Ek olarak tezde anilan iki aday uclusunun ham kayitlari listelenir:
   (pin, ETL = "TiO2-c | TiO2-mp",  HTL = "Spiro-MeOTAD")
 kayit sayisi, benzersiz DOI sayisi, Cell_stack_sequence degerleri ve dizilim sinifi;
 model-hazir veri ve egitim bolmesindeki karsiliklari (aday_uyumluluk_filtresi.py ile
-ayni GroupShuffleSplit, seed 42, test_size 0,2) birlikte raporlanir.
+ayni bolme: holdout_split, tohum config.yaml'dan) birlikte raporlanir.
 
 Girdi : data/raw/Perovskite_database_content_all_data.csv (43.398 kayit)
         data/processed/model_ready_dataset.csv (uclu capraz kontrolu; yoksa atlanir)
@@ -25,9 +25,15 @@ Calistirma (repo kokunden): python aday_mimari_yigin_tutarliligi.py   (~10 sn)
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from perovskite_ml.config import load_config
+from perovskite_ml.utils.doi import normalize_doi
 
 RAW = "data/raw/Perovskite_database_content_all_data.csv"
 MODEL_READY = "data/processed/model_ready_dataset.csv"
@@ -147,7 +153,7 @@ def ozet(df, celisen_sinif):
 def main():
     R = pd.read_csv(RAW, encoding="utf-8-sig", low_memory=False, usecols=COLS)
     R["pce"] = pd.to_numeric(R["JV_default_PCE"], errors="coerce")
-    R["doi_kanonik"] = R["Ref_DOI_number"].astype(str).str.strip().str.lower().where(R["Ref_DOI_number"].notna())
+    R["doi_kanonik"] = R["Ref_DOI_number"].map(normalize_doi, na_action="ignore")
     print(f"Ham veri: {len(R):,} kayit | Cell_architecture dagilimi: "
           f"{R['Cell_architecture'].value_counts(dropna=False).to_dict()}")
 
@@ -200,10 +206,10 @@ def main():
     if Path(MODEL_READY).exists():
         M = pd.read_csv(MODEL_READY, low_memory=False)
         try:
-            from sklearn.model_selection import GroupShuffleSplit
+            from perovskite_ml.validation.splits import holdout_split
             groups = M["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
-            gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
-            tr_idx, _ = next(gss.split(M, M["JV_default_PCE"], groups))
+            tr_idx, _ = holdout_split(M, M["JV_default_PCE"], groups,
+                                      seed=load_config(str(ROOT / "config.yaml"))["seed"])
             Mt = M.iloc[tr_idx]
         except ImportError:
             print("\n[UYARI] scikit-learn yok: egitim-bolmesi sayimi atlandi.")

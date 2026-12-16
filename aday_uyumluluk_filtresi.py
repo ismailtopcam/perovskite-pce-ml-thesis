@@ -3,7 +3,7 @@
 bolmesindeki birlikte-gorulme sikligina dayali veri-gudumlu filtre.
 
 Onemli: birlikte-gorulme sayilari, pipeline'in DOI-grup holdout ayrimindaki
-(GroupShuffleSplit, seed 42) EGITIM kaydi uzerinden hesaplanir; holdout
+(holdout_split; tohum config.yaml'dan) EGITIM kaydi uzerinden hesaplanir; holdout
 kayitlari sayima dahil edilmez (tez Bolum 4.5). Onceki surum tum temiz veri
 kumesini kullaniyordu (546 aday); egitim-bolmesi duzeltmesiyle destekli aday
 sayisi 504'tur.
@@ -14,18 +14,24 @@ Cikti : outputs/candidates_full/triple_cooccurrence.csv
         outputs/candidates_full/top30_compat_N5.csv
 Calistirma (repo kokunden): python aday_uyumluluk_filtresi.py
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from perovskite_ml.config import load_config
+from perovskite_ml.validation.splits import holdout_split
 
 ARCH = ["arch_nip", "arch_pin"]
 ETL  = ["ETL_TiO2_c___TiO2_mp", "ETL_SnO2_np", "ETL_PCBM_60"]
 HTL  = ["HTL_Spiro_MeOTAD", "HTL_PTAA", "HTL_PEDOT_PSS"]
-SEED, TEST_SIZE = 42, 0.2  # config.yaml ile ayni (pipeline holdout ayrimi)
+SEED = load_config(str(ROOT / "config.yaml"))["seed"]
 
 M = pd.read_csv("data/processed/model_ready_dataset.csv", low_memory=False)
 groups = M["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
-gss = GroupShuffleSplit(n_splits=1, test_size=TEST_SIZE, random_state=SEED)
-tr_idx, te_idx = next(gss.split(M, M["JV_default_PCE"], groups))
+tr_idx, te_idx = holdout_split(M, M["JV_default_PCE"], groups, seed=SEED)  # hattin holdout ayrimi
 Mt = M.iloc[tr_idx]
 C = pd.read_csv("outputs/candidates_full/candidate_predictions.csv")
 print(f"Egitim: {len(Mt)} kayit (holdout {len(te_idx)} haric) | Aday: {len(C)}")

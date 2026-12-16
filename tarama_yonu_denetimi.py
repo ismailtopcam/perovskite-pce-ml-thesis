@@ -57,7 +57,7 @@ def main():
     print(pce_by.to_string())
 
     y_all = M[tgt].values
-    g_all = M[gcol].fillna("u").astype(str).values
+    g_all = M[gcol].fillna("unknown_doi").astype(str).values
     X_all = M.drop(columns=[tgt, gcol])
     model = build_models(seed)["CatBoost"]
 

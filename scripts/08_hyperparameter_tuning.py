@@ -23,7 +23,7 @@ def main():
 
     M = pd.read_csv(proc / "model_ready_dataset.csv", low_memory=False)
     y = M[cfg["target"]].values
-    g = M[cfg["group_col"]].fillna("u").astype(str).values
+    g = M[cfg["group_col"]].fillna("unknown_doi").astype(str).values
     X = M.drop(columns=[cfg["target"], cfg["group_col"]])
 
     # birincil model: HistGBM (her ortamda kurulu, CatBoost'a cok yakin)

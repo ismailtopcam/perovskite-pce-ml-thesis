@@ -55,7 +55,8 @@ def main():
     M = pd.read_csv(ROOT / cfg["paths"]["processed_dir"] / "model_ready_dataset.csv", low_memory=False)
     assert len(M) == len(C), f"model-hazir {len(M)} != temiz {len(C)}"
     pce_eq = bool(np.allclose(M[tgt].values, C[tgt].values))
-    doi_eq = float((M[gcol].fillna("u").astype(str).values == C[gcol].fillna("u").astype(str).values).mean())
+    doi_eq = float((M[gcol].fillna("unknown_doi").astype(str).values
+                    == C[gcol].fillna("unknown_doi").astype(str).values).mean())
     assert pce_eq and doi_eq > 0.999, "satir eslesmesi bozuk"
 
     i = C["I"]
@@ -93,7 +94,7 @@ def main():
     for label, mask in subsets:
         sub = M[mask]
         y = sub[tgt].values
-        g = sub[gcol].fillna("u").astype(str).values
+        g = sub[gcol].fillna("unknown_doi").astype(str).values
         X = sub.drop(columns=[tgt, gcol])
         m, s = grouped_cv_r2(build_models(seed)["CatBoost"], X, y, g, 5)
         rows.append({"alt_kume": label, "n": int(mask.sum()), "dislanan": int((~mask).sum()),

@@ -14,7 +14,6 @@ Calistirma: python scripts/13_preprocessing_and_bandgap.py
 import sys, json
 from pathlib import Path
 import pandas as pd
-from sklearn.model_selection import GroupKFold
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -39,7 +38,7 @@ def main():
     cat_cols = [c for c in ["ETL_stack_sequence", "HTL_stack_sequence",
                             "Perovskite_deposition_solvents"] if c in C.columns]
     bg = pd.to_numeric(C[bg_col], errors="coerce")
-    grp = C[gcol].fillna("nan").astype(str).values
+    grp = C[gcol].fillna("unknown_doi").astype(str).values
     gmed = float(bg.median())
     global_top = {c: set(C[c].fillna("unknown").astype(str).value_counts().head(top_n).index) for c in cat_cols}
     inv_rows = []
@@ -55,7 +54,7 @@ def main():
     # --- (2) band gap ablasyonu ---
     M = pd.read_csv(ROOT / cfg["paths"]["processed_dir"] / "model_ready_dataset.csv", low_memory=False)
     y = M[tgt].values
-    g = M[gcol].fillna("u").astype(str).values
+    g = M[gcol].fillna("unknown_doi").astype(str).values
     bg_feats = [c for c in M.columns if c in ("band_gap", "band_gap_missing")]
     abl_rows = []
     for label, drop in [("band_gap_dahil", []), ("band_gap_haric", bg_feats)]:

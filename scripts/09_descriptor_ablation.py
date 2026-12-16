@@ -21,7 +21,7 @@ def main():
     proc = ROOT / cfg["paths"]["processed_dir"]
     outdir = ROOT / cfg["paths"]["outputs_dir"] / "ablation"; outdir.mkdir(parents=True, exist_ok=True)
     M = pd.read_csv(proc / "model_ready_dataset.csv", low_memory=False)
-    y = M[cfg["target"]].values; g = M[cfg["group_col"]].fillna("u").astype(str).values
+    y = M[cfg["target"]].values; g = M[cfg["group_col"]].fillna("unknown_doi").astype(str).values
     Xwo = M.drop(columns=[cfg["target"], cfg["group_col"]])
     Xwith = add_descriptors(Xwo)
     m = lambda: HistGradientBoostingRegressor(random_state=cfg["seed"])

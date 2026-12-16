@@ -61,7 +61,7 @@ def main():
     for label, mask in [("tam", pm.notna()), ("PCE<=30", pm <= 30), ("PCE<=28", pm <= 28)]:
         sub = M[mask]
         y = sub[tgt].values
-        g = sub[gcol].fillna("u").astype(str).values
+        g = sub[gcol].fillna("unknown_doi").astype(str).values
         X = sub.drop(columns=[tgt, gcol])
         mdl = build_models(seed)  # her alt-kume icin taze tahminciler
         for name in ("CatBoost", "HistGBM"):

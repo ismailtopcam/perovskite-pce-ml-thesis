@@ -35,7 +35,7 @@ def stats(y_true, y_pred):
 
 def main():
     df = pd.read_csv(ROOT / "outputs" / "v4" / "best_model_holdout_predictions.csv")
-    yt, yp, doi = df["y_true"].values, df["y_pred"].values, df["DOI"].fillna("u").astype(str).values
+    yt, yp, doi = df["y_true"].values, df["y_pred"].values, df["DOI"].fillna("unknown_doi").astype(str).values
     point = stats(yt, yp)
 
     # kumelenme ozeti: ilk %5'lik dilim ve pozitif kayitlar kac yayindan geliyor

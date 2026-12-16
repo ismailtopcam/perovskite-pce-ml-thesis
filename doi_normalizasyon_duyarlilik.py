@@ -8,52 +8,48 @@ kurarak duyarlilik katmani olarak raporlar.
 Model: CatBoost, registry ile birebir ayni hiperparametreler.
 Cikti: outputs/robustness/doi_normalizasyon_duyarlilik.json (tez Bolum 5.7)
 """
-import json, re, time
+import copy, json, sys, time
 from pathlib import Path
 import pandas as pd, numpy as np
-from sklearn.model_selection import GroupShuffleSplit, GroupKFold
+from sklearn.base import clone
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from catboost import CatBoostRegressor
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from perovskite_ml.config import load_config
+from perovskite_ml.data.clean_data import clean_rows
+from perovskite_ml.data.load_data import load_raw
+from perovskite_ml.models.registry import build_models
+from perovskite_ml.utils.doi import normalize_doi
+from perovskite_ml.validation.splits import group_kfold, holdout_split
+
+cfg = load_config(str(ROOT / "config.yaml"))
+SEED = cfg["seed"]
 
 M = pd.read_csv(ROOT / "data/processed/model_ready_dataset.csv", low_memory=False)
 y = M["JV_default_PCE"].values
 X = M.drop(columns=["JV_default_PCE", "Ref_DOI_number"])
 
-def normalize_doi(s: str) -> str:
-    s = s.strip().lstrip("\ufeff").strip().lower()
-    s = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", s)
-    s = re.sub(r"^doi:\s*", "", s)
-    return s.rstrip("/.")
-
 # Ana hat (v0.4.0): model_ready'deki anahtar zaten kanonik
 g_norm = M["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
 
 # HAM gruplar: ham CSV'den, normalizasyon KAPALI cfg ile yeniden kur
-import sys as _sys, copy as _copy
-_sys.path.insert(0, str(ROOT / "src"))
-from perovskite_ml.config import load_config as _load_config
-from perovskite_ml.data.load_data import load_raw as _load_raw
-from perovskite_ml.data.clean_data import clean_rows as _clean_rows
-from perovskite_ml.validation.splits import group_kfold as _group_kfold
-_cfg = _load_config(str(ROOT / "config.yaml"))
-_cfg_raw = _copy.deepcopy(_cfg); _cfg_raw.setdefault("grouping", {})["normalize_doi"] = False
-_cleaned_raw, _ = _clean_rows(_load_raw(_cfg_raw), _cfg_raw)
-g_raw = _cleaned_raw["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
+cfg_raw = copy.deepcopy(cfg); cfg_raw.setdefault("grouping", {})["normalize_doi"] = False
+cleaned_raw, _ = clean_rows(load_raw(cfg_raw), cfg_raw)
+g_raw = cleaned_raw["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
 assert len(g_raw) == len(M), "Ham yeniden-kurulum satir sayisi model_ready ile uyusmuyor"
 _chk = np.array([g if g == "unknown_doi" else normalize_doi(g) for g in g_raw])
 assert (_chk == g_norm).all(), "Hizalama kontrolu: normalize(ham) != ana hat anahtari"
 
+CATBOOST = build_models(SEED)["CatBoost"]   # hiperparametreler tek yerde: models/registry.py
+
 def make_model():
-    return CatBoostRegressor(iterations=500, depth=6, learning_rate=0.05,
-                             random_seed=42, verbose=0, allow_writing_files=False)
+    return clone(CATBOOST)
 
 def run(groups, label):
     t0 = time.time()
     # holdout
-    gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
-    tr, te = next(gss.split(X, y, groups))
+    tr, te = holdout_split(X, y, groups, seed=SEED)
     assert set(groups[tr]).isdisjoint(set(groups[te]))
     m = make_model(); m.fit(X.iloc[tr], y[tr])
     p = m.predict(X.iloc[te])
@@ -61,9 +57,9 @@ def run(groups, label):
                 RMSE=float(np.sqrt(mean_squared_error(y[te], p))),
                 R2=r2_score(y[te], p),
                 n_test=len(te))
-    # GroupKFold(5)
+    # DOI-grup 5 kat
     r2s, maes, rmses = [], [], []
-    for tri, vai in _group_kfold(X, y, groups, 5):   # kanonik anahtar: kayitli (arsiv) atama
+    for tri, vai in group_kfold(X, y, groups, 5):   # kanonik anahtar: kayitli (arsiv) atama
         m = make_model(); m.fit(X.iloc[tri], y[tri])
         p = m.predict(X.iloc[vai])
         r2s.append(r2_score(y[vai], p))

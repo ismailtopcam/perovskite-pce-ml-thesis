@@ -3,14 +3,25 @@ Kontroller:
   A) model_ready_dataset.csv icinde DOI'siz kayit var mi? (tezin 'temizlikte cikarildi' iddiasi)
   B) Ham DOI stringleri normalize edilmemis mi? (varyant carpismalari)
   C) KESIN TEST: Carpisan varyantlar holdout'ta veya GroupKFold fold'larinda AYRILIYOR mu?
-     (Pipeline'in birebir ayni split mantigi: fillna('unknown_doi').astype(str),
-      GroupShuffleSplit(test_size=0.2, seed=42), GroupKFold(5))
+     (Hattin kendi bolme islevleri kullanilir: fillna('unknown_doi').astype(str),
+      holdout_split (tohum config.yaml'dan), group_kfold (5 kat; kayitli atama))
 """
+import json
 import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import GroupShuffleSplit, GroupKFold
-from collections import defaultdict
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from perovskite_ml.config import load_config
+from perovskite_ml.utils.doi import normalize_doi
+from perovskite_ml.validation.splits import group_kfold, holdout_split
+
+SEED = load_config(str(ROOT / "config.yaml"))["seed"]
 
 M = pd.read_csv("data/processed/model_ready_dataset.csv", low_memory=False)
 GCOL = "Ref_DOI_number"
@@ -33,14 +44,7 @@ print(f"[A] Pipeline grup sayisi (unknown_doi dahil): {len(uniq_raw)}")
 n_unknown = (groups == "unknown_doi").sum()
 print(f"[A] 'unknown_doi' grubunun boyutu: {n_unknown} kayit")
 
-# ---------- B) Normalizasyon ----------
-def normalize_doi(s: str) -> str:
-    s = s.strip().lstrip("\ufeff").strip().lower()
-    s = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", s)
-    s = re.sub(r"^doi:\s*", "", s)
-    s = s.rstrip("/.")
-    return s
-
+# ---------- B) Normalizasyon (hattin islevi: perovskite_ml.utils.doi.normalize_doi) ----------
 norm_map = defaultdict(set)
 for g in uniq_raw:
     if g == "unknown_doi":
@@ -86,8 +90,7 @@ y = M["JV_default_PCE"].values
 X = M.drop(columns=["JV_default_PCE", GCOL])
 
 # Holdout — pipeline ile birebir ayni
-gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
-tr, te = next(gss.split(X, y, groups))
+tr, te = holdout_split(X, y, groups, seed=SEED)
 side = np.empty(len(M), dtype=object)
 side[tr] = "train"; side[te] = "test"
 
@@ -106,10 +109,9 @@ print(f"[C] HOLDOUT'ta train/test'e AYRILAN carpisma sayisi: {len(split_holdout)
 for k, variants, detail in split_holdout[:20]:
     print(f"    norm='{k}' -> {detail}")
 
-# GroupKFold(5) — pipeline ile birebir ayni
-gkf = GroupKFold(n_splits=5)
+# DOI-grup 5 kat — pipeline ile birebir ayni (kayitli atama)
 fold_of = np.full(len(M), -1)
-for f, (tri, vai) in enumerate(gkf.split(X, y, groups)):
+for f, (tri, vai) in enumerate(group_kfold(X, y, groups, 5)):
     fold_of[vai] = f
 
 split_cv = []
@@ -137,9 +139,6 @@ raw = pd.read_csv("data/raw/Perovskite_database_content_all_data.csv",
 print(f"    Ham satir: {len(raw)}, DOI'siz (NaN): {raw['Ref_DOI_number'].isna().sum()}")
 
 # ---------- Ozet JSON (tez 5.7 / README'deki degerler commit'li dosyadan izlenebilsin) ----------
-import json
-from pathlib import Path
-
 summary = {
     "n_doi_missing": int(n_missing),
     "n_unknown_doi_group": int(n_unknown),

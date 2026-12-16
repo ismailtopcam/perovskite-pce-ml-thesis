@@ -148,7 +148,7 @@ def main():
         sys.exit("[stage24] DUR: birincil model satiri 4,21x / 0,610 vermedi.")
 
     # DOI-kumeli bootstrap: tarama_bootstrap.py ile ayni kumeler, ayni tohum, ayni cekilis dizisi
-    doi = P["DOI"].fillna("u").astype(str).values
+    doi = P["DOI"].fillna("unknown_doi").astype(str).values
     kumeler = pd.Series(np.arange(len(P))).groupby(doi).apply(lambda s: s.values)
     rng = np.random.default_rng(BOOT_TOHUM)
     boot = {ad: {k: [] for k in nokta[ad]} for ad in siralama}

@@ -3,27 +3,30 @@ test tarafindaki kayit sayisi ve bu kayitlarda model hatasi.
 Amaç: sizintinin skoru sisirip sisirmedigini kayit duzeyinde olcmek.
 Repo kokunden: python kontamine_test_maesi.py  (~15 sn, CatBoost gerekli)
 """
-import re
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import GroupShuffleSplit
-from catboost import CatBoostRegressor
-from collections import defaultdict
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from perovskite_ml.config import load_config
+from perovskite_ml.models.registry import build_models
+from perovskite_ml.utils.doi import normalize_doi
+from perovskite_ml.validation.splits import holdout_split
+
+SEED = load_config(str(ROOT / "config.yaml"))["seed"]
 
 M = pd.read_csv("data/processed/model_ready_dataset.csv", low_memory=False)
 y = M["JV_default_PCE"].values
 X = M.drop(columns=["JV_default_PCE", "Ref_DOI_number"])
 groups = M["Ref_DOI_number"].fillna("unknown_doi").astype(str).values
 
-def normalize_doi(s: str) -> str:
-    s = s.strip().lstrip("\ufeff").strip().lower()
-    s = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", s)
-    s = re.sub(r"^doi:\s*", "", s)
-    return s.rstrip("/.")
-
 # Pipeline ile birebir ayni holdout
-gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
-tr, te = next(gss.split(X, y, groups))
+tr, te = holdout_split(X, y, groups, seed=SEED)
 side = np.empty(len(M), dtype=object)
 side[tr] = "train"; side[te] = "test"
 
@@ -51,9 +54,8 @@ print(f"Holdout sinirini asan yayinlarin TEST tarafindaki kayitlari : {len(conta
       f"(test setinin %{100*len(contam_test_idx)/len(te):.2f}'si)")
 print(f"Ayni yayinlarin TRAIN tarafindaki kayitlari                : {train_side_n}")
 
-# CatBoost — registry ile birebir ayni
-m = CatBoostRegressor(iterations=500, depth=6, learning_rate=0.05,
-                      random_seed=42, verbose=0, allow_writing_files=False)
+# CatBoost — hiperparametreler tek yerde: models/registry.py
+m = build_models(SEED)["CatBoost"]
 m.fit(X.iloc[tr], y[tr])
 p = m.predict(X.iloc[te])
 ae = np.abs(y[te] - p)
@@ -77,9 +79,6 @@ else:
     print("olculebilir bir skor sisirmesi yaratmamis demektir.")
 
 # Ozet JSON (tez 5.7'deki 35 kayit / MAE 3,36-3,15 degerleri commit'li dosyadan izlenebilsin)
-import json
-from pathlib import Path
-
 summary = {
     "n_contaminated_test": int(len(mask_contam)),
     "n_clean_test": int(len(mask_clean)),

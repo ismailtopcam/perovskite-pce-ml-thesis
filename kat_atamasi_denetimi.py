@@ -68,7 +68,7 @@ def degisen_pay(a, b, n_splits=5):
 def veri(cfg):
     tgt, gcol = cfg["target"], cfg["group_col"]
     M = pd.read_csv(ROOT / cfg["paths"]["processed_dir"] / "model_ready_dataset.csv", low_memory=False)
-    return M.drop(columns=[tgt, gcol]), M[tgt].values, M[gcol].fillna("u").astype(str).values
+    return M.drop(columns=[tgt, gcol]), M[tgt].values, M[gcol].fillna("unknown_doi").astype(str).values
 
 
 def eslestirilmis(a, b):

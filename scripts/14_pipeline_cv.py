@@ -20,7 +20,6 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.pipeline import Pipeline
-from sklearn.model_selection import GroupKFold
 from sklearn.metrics import r2_score
 from sklearn.base import clone
 

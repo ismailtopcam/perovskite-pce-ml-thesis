@@ -36,7 +36,6 @@ import sys, json, time
 from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.base import clone
-from sklearn.model_selection import GroupKFold
 from sklearn.metrics import r2_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]

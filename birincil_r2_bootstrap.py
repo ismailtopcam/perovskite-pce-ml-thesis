@@ -41,7 +41,7 @@ def ci95(values):
 def main():
     df = pd.read_csv(ROOT / "outputs" / "v4" / "best_model_holdout_predictions.csv")
     yt, yp = df["y_true"].to_numpy(float), df["y_pred"].to_numpy(float)
-    doi = df["DOI"].fillna("u").astype(str).to_numpy()
+    doi = df["DOI"].fillna("unknown_doi").astype(str).to_numpy()
     n = len(df)
     point = stats(yt, yp)
 
