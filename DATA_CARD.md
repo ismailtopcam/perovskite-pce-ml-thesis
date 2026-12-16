@@ -1,7 +1,7 @@
 # Veri Kartı — Perovskite Database Anlık Görüntüsü
 
 *Biçim: Gebru vd. (2021) "Datasheets for Datasets" uyarlaması.*
-*Son güncelleme: Aralık 2026 (v0.4.2; veri anlık görüntüsü ve kanonik DOI gruplaması v0.4.0'daki gibidir, değişmemiştir) · İsmailTopçam_Tez_2026 ile uyumlu.*
+*Son güncelleme: Aralık 2026 (v0.4.3; veri anlık görüntüsü ve kanonik DOI gruplaması v0.4.0'daki gibidir, değişmemiştir) · İsmailTopçam_Tez_2026 ile uyumlu.*
 
 ## Kaynak ve lisans
 
@@ -56,6 +56,11 @@
   (`outputs/robustness/doi_grup_dogrulama.json`). Ham-anahtar davranışı duyarlılık
   katmanında korunur (`outputs/robustness/doi_normalizasyon_duyarlilik.json`:
   raw_groups 7.397 / normalized_groups 7.353).
+- **Farklı yayınlarda yinelenen cihazlar:** temiz kümede PCE, Voc, Jsc, FF ve yığın dizilimi birebir
+  aynı olup en az iki ayrı DOI'de yer alan 118 değer demeti (243 kayıt, 141 yayın) vardır; 75'inde baş
+  yazar da aynıdır. Kanonik DOI bu kayıtları ayrı gruplara koyar: 49 holdout kaydının eğitimde eşi
+  bulunur (%0,6). Aynı değerler aynı cihazı kanıtlamaz; başarıma etkisi ihmal edilebilir düzeydedir
+  (`yinelenen_cihaz_denetimi.py`; `outputs/robustness/yinelenen_cihaz_denetimi.json`).
 - **Çözücü 'unknown' / 'Unknown':** boş bırakılan 279 kayıt ile 'Unknown' yazılmış
   1.044 kayıt iki ayrı kategoridir — belgelenmiş bilinçli karar (tez Bölüm 5.7).
 

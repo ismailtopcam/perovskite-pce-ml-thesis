@@ -70,7 +70,7 @@ Ham CSV bu depoda **yeniden dağıtılmaz** (`.gitignore`); özgün kaynağında
    - Kalıcı arşiv: bu tarihî anlık görüntü, kalıcı erişim için bağımsız bir Zenodo veri kaydı
      olarak da arşivlidir — DOI: [10.5281/zenodo.21643572](https://doi.org/10.5281/zenodo.21643572)
      (CC BY 4.0; atıf özgün makaleye: Jacobsson vd., 2022). DOI başına satır sayıları:
-     `outputs/robustness/ham_veri_doi_manifesti.csv`
+     `outputs/robustness/ham_veri_doi_manifesti.csv` (üreten betik: `scripts/ham_veri_doi_manifesti.py`)
 
 Perovskite Database yaşayan bir veri tabanıdır; daha güncel bir anlık görüntüyle kayıt sayıları ve
 türetilen sonuçlar küçük farklar gösterebilir. Tezde raporlanan tüm sayılar yukarıdaki anlık
@@ -81,7 +81,7 @@ görüntüye aittir; farklı bir kopya kullanıyorsanız önce satır sayısı v
 Tek komut (tüm çekirdek hat):
 ```bash
 python run_all.py               # çekirdek hat (01-10)
-python run_all.py --all         # 01-26 + tez istatistikleri (thesis_data_analysis) + tez şekilleri (thesis_figures)
+python run_all.py --all         # 01-26 + betimsel istatistik (thesis_data_analysis), ham veri DOI listesi (ham_veri_doi_manifesti) ve tez şekilleri (thesis_figures, tez_sekilleri_ek)
 python run_thesis_audits.py     # kök-dizin sağlamlık ve provenans denetimleri (çekirdek hat çıktılarını gerektirir)
 ```
 
@@ -118,8 +118,9 @@ python scripts/23_deney_b_carpim.py         # tez v118: Deney B — çarpım öz
 python scripts/24_tarama_tabanlari.py       # tez v127: tarama faydası için daha yalın üç sıralama (Ridge; yalnızca kompozisyonla CatBoost; mimari–ETL–HTL üçlüsünün eğitim ortalaması) aynı holdout'ta: Spearman, ilk-k zenginleştirme, DOI-kümeli bootstrap (Bölüm 4.6)
 python scripts/25_deney_a_tohum_duyarliligi.py # tez v127: Deney A farkının (rastgele bölme − DOI-grup bölmesi) bölme tohumuna duyarlılığı; 10 tohum (Bölüm 4.3)
 python scripts/26_alinmayan_alan_katkisi.py # tez v129: modele alınmayan altı alanın (perovskit kalınlığı, katkı maddeleri, antisolvent, biriktirme yöntemi, arka kontak, alttaş) özellik kümesine eklenmesinin DOI-grup CV başarımına etkisi; altı varyant, aynı katlar ve aynı CatBoost; duyarlılık analizi, birincil model değişmez (Bölüm 3.2)
-python scripts/thesis_data_analysis.py data/processed/model_ready_dataset.csv --out outputs/robustness/thesis_data_analysis.json
-                                            # betimsel istatistik: DOI-grup dağılımı, gürültü tabanı (Tablo 5.1; taban RMSE hem √(SS_w/n) hem dof-düzeltmeli), band gap (ML yok); --out ile JSON
+python scripts/thesis_data_analysis.py data/processed/model_ready_dataset.csv --out outputs/robustness/thesis_data_analysis.json --txt outputs/robustness/thesis_data_analysis.txt
+                                            # betimsel istatistik: DOI-grup dağılımı, gürültü tabanı (Tablo 5.1; taban RMSE hem √(SS_w/n) hem dof-düzeltmeli), band gap (ML yok); --out ile JSON, --txt ile ekran çıktısının metni
+python scripts/ham_veri_doi_manifesti.py    # ham veri dosyasındaki yayın listesi: DOI dizgisi ve kayıt sayısı -> outputs/robustness/ham_veri_doi_manifesti.csv
 python scripts/thesis_figures.py            # tez veri şekillerinin (4.1-4.8, 4.11, 4.13, 4.14) repo içinden yeniden üretimi -> outputs/figures/ (4.8 üç doğrulama deneyinin özeti; 4.11 kazanç eğrisi tez v126'dan itibaren burada, scripts/07'nin gains_curve.png dosyası arşiv çıktısıdır)
 python scripts/tez_sekilleri_ek.py          # tez v119: Şekil 3.1 (hat şeması), 4.9 ve 4.10 (SHAP; özellik adları Tablo 4.6 ile aynı) -> outputs/figures/
                                             # Şekil numaraları tez v126'ya göredir; v125 ve öncesinde 4.9–4.14 birer küçüktü.
@@ -136,7 +137,7 @@ python doi_makro_mae.py                  # DOI başına makro MAE özeti (Bölü
 python htl_free_yayin_ici.py             # HTL-free etkisinin yayın-içi (paired) sınaması (Bölüm 5.3) -> outputs/robustness/htl_free_yayin_ici.json
 python aday_uyumluluk_filtresi.py        # (mimari, ETL, HTL) üçlülerinin eğitim bölmesinde birlikte-görülme denetimi (Bölüm 4.5) -> outputs/candidates_full/triple_cooccurrence.csv, *_compat_N5.csv, primary_designation.json
 python aday_destek_doi_sayilari.py       # aday desteğinin yayın çeşitliliği (Bölüm 4.5) -> outputs/robustness/aday_destek_doi_sayilari.json, outputs/candidates_full/triple_doi_support.csv
-python aday_esik_duyarliligi.py          # destek eşiği duyarlılığı N>=1/3/10 (Bölüm 4.5) -> outputs/robustness/aday_esik_duyarliligi.json
+python aday_esik_duyarliligi.py          # destek eşiği duyarlılığı N>=1/3/10; ilk 30 örtüşmesi çeşitlendirilmemiş ve çeşitlendirilmiş listeyle ayrı ayrı (Bölüm 4.5) -> outputs/robustness/aday_esik_duyarliligi.json
 python final_refit_aday_siralamasi.py    # tüm-veri refit ile aday sıralaması denetimi (Bölüm 4.5) -> outputs/robustness/final_refit_aday_siralamasi.json
 python bandgapsiz_aday_siralamasi.py     # band gap'siz modelle aday sıralaması (Bölüm 5.4) -> outputs/robustness/bandgapsiz_aday_siralamasi.json
 python bandgap_kestirim_temeli.py        # temiz kümede band gap değerlerinin kestirim temeli (ölçüm / kompozisyondan atama) dağılımı (Bölüm 3.2, 4.9) -> outputs/robustness/bandgap_kestirim_temeli.json
@@ -151,6 +152,7 @@ python kat_atamasi_denetimi.py           # GroupKFold kat atamasının ortama du
 python aday_katman_denetimli_liste.py    # katman sırası denetimli birincil aday listesi: destek, yığın dizilimi mimari etiketiyle uyumlu eğitim kayıtlarından sayılır; etiket desteği (504 aday), iki üçlü çıkarılmış (420) ve bütün üçlülere aynı ölçüt (378) tanımları; dört model örtüşmesi ve eşik duyarlılığı (Bölüm 3.12, 4.5) -> outputs/candidates_full/triple_katman_denetimi.csv, candidates_katman_bayraklari.csv, *_compat_N5_katman.csv, primary_designation_katman.json; outputs/robustness/aday_katman_denetimli_liste.json, aday_katman_celisen_kayitlar.csv
 python doi_eksik_alt_kume_olcutleri.py   # DOI'si eksik 201 kaydın holdout alt küme ölçütleri: test kümesinin tamamı, DOI'si olan ve DOI'si eksik kayıtlar için R², MAE ve RMSE (Bölüm 4.1, 4.2) -> outputs/robustness/doi_eksik_alt_kume_olcutleri.json
 python ref_id_denetimi.py                # ham dosyada ve temiz kümede Ref_ID ve Ref_DOI_number kolonlarının ayrı değer sayıları: Ref_ID her kayıtta farklıdır (43.398 kayıtta 43.398 değer), yayın kimliği Ref_DOI_number alanındadır (Bölüm 5.5, Tablo 2.1) -> outputs/robustness/ref_id_denetimi.json
+python yinelenen_cihaz_denetimi.py       # dört ölçümü (PCE, Voc, Jsc, FF) ve yığın dizilimi birebir aynı olup farklı yayınlarda yer alan kayıtlar: kaçı holdout ve kat sınırını aşıyor, bu kayıtlar çıkarılınca holdout ölçütleri ne oluyor (Bölüm 5.7) -> outputs/robustness/yinelenen_cihaz_denetimi.json, yinelenen_cihaz_eslesmeleri.csv
 ```
 
 ## Kat atamaları (GroupKFold'un ortama duyarlılığı)
@@ -221,14 +223,23 @@ gruplamayla raporlanır (tez Bölüm 3.8, 5.7).
 
 ## Testler
 ```bash
-pytest -q     # 41 test; ham veri gerektirmez (sentetik veriyle çalışır)
+pytest -q     # 76 test; ham veri ve boosting kütüphaneleri gerekmez (sentetik veri ve sürüm kontrolündeki çıktılar)
 ```
 CI (`.github/workflows/ci.yml`) her push/PR'da testleri **Python 3.10, 3.13 ve 3.14** üzerinde koşar;
 güncel durum yukarıdaki CI rozetinde görünür. Kapsam: kompozisyon dönüşümü, özellik inşası
 (medyan+bayrak, top-N one-hot), şema/sızıntı kontrolü, DOI-grup ayrım ayrıklığı, veri temizleme
 nedenleri ve sınır dahilliği, aday uzayı kodlama sözleşmesi (756) ve **uçtan uca duman testi**
 (temizleme → vektörleştirme → özellik → grup-güvenli eğitim/tahmin → koşu-manifesti;
-`tests/test_smoke_pipeline.py`).
+`tests/test_smoke_pipeline.py`). v0.4.3 ile üç grup test daha eklenmiştir:
+
+- **Sayı üreten işlevler** (`tests/test_doi.py`, `tests/test_hat_islevleri.py`): kanonik DOI anahtarı, zenginleştirme
+  ve kazanç eğrisi, conformal yüzdelik, DOI-grup CV ve ızgara araması, model seçimindeki geri düşüş uyarıları.
+- **Tezin başlık sayıları** (`tests/test_arsiv_sayilari.py`): holdout ölçütleri, tarama faydası, conformal yarı
+  genişlikler ve aday tavanları sürüm kontrolündeki tahminlerden yeniden hesaplanır; CV ve deney değerleri arşiv
+  tablolarından okunur; koşu-manifestlerindeki SHA-256 değerleri depodaki dosyalarla karşılaştırılır.
+- **Depo kuralları** (`tests/test_depo_sozlesmesi.py`): DOI normalleştirme tek yerde tanımlıdır, DOI'si eksik kayıtların
+  etiketi tektir, bölmeler `validation/splits.py` üzerinden yapılır, iki koşturucu depodaki bütün betikleri kapsar,
+  sürüm numarası bütün belgelerde aynıdır.
 
 **Kapsam ayrımı:** CI, paket modüllerinin birlikte çalıştığını hafif bağımlılık kümesiyle ve
 eski/yeni Python sürümleriyle doğrular; tezde raporlanan sayılar ise "Tam çalışma ortamı"
@@ -271,7 +282,7 @@ serbestlik derecesi düzeltmeli taban RMSE sütunu bu sürümden gelir) ile `isi
 
 Tez v118 ek denetimleri — `scripts/19_recete_grup_ve_taban.py`, `scripts/20_aday_model_duyarliligi.py`, `scripts/21_blok_shap.py`, `scripts/22_lab_grup_denetimi.py`, `scripts/23_deney_b_carpim.py` ve kök denetimi `tarama_yonu_denetimi.py` — özet çıktıları (`outputs/robustness/`) ve manifestleriyle (`outputs/manifests/manifest_stage19`–`23_*.json`) birlikte 10 Kasım 2026'da ana dala girmiştir. Bu betikler Python 3.13.18 ortamında koşulmuştur (numpy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1, scipy 1.18.1, CatBoost 1.2.10, XGBoost 3.2.0, LightGBM 4.6.0, SHAP 0.51.0); bu ortamda DOI-grup CV taban çizgisi R² = 0,412 ± 0,013'tür (tezde raporlanan 0,410 ± 0,016'dan farkın tamamı kat atamasından gelir; bkz. "Kat atamaları"). Manifestlerin `git.commit` alanı, betikler henüz commit'lenmemişken çalışılan ağacın üst commit'ini (`438c2c4`, `dirty: true`) gösterir. Kat dışı tahmin dosyası `outputs/robustness/d0_oof_tahminler.csv` (~1,6 MB) sürüm kontrolüne alınmaz; `scripts/19_recete_grup_ve_taban.py` ile yeniden üretilir. Aynı gün eklenen `birincil_r2_bootstrap.py` (holdout R², MAE ve RMSE için DOI-kümeli %95 aralıkları) model yeniden eğitmez: sürüm kontrolündeki holdout tahminlerini (`outputs/v4/best_model_holdout_predictions.csv`) kullandığı için değerleri ortam farkından etkilenmez ve nokta değeri tezdeki 0,394 ile birebir örtüşür.
 
-Tez v127 ek denetimleri — `scripts/24_tarama_tabanlari.py`, `scripts/25_deney_a_tohum_duyarliligi.py` ve kök denetimi `alan_doluluk_denetimi.py` — özet çıktıları (`outputs/robustness/tarama_tabanlari.json`, `deney_a_tohum_duyarliligi.json` ve `.csv`, `alan_doluluk_denetimi.json`) ve manifestleriyle (`outputs/manifests/manifest_stage24_tarama_tabanlari.json`, `manifest_stage25_deney_a_tohum.json`, `manifest_alan_doluluk_denetimi.json`) birlikte 23 Kasım 2026'da ana dala girmiştir (manifestlerdeki zaman damgaları UTC'dir: 22 Kasım 2026, 23:22–23:23). Bu betikler Python 3.14.4 ortamında koşulmuştur (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.8.0, SciPy 1.17.1, CatBoost 1.2.10). Manifestlerin `git.commit` alanı, betikler henüz commit'lenmemişken çalışılan ağacın üst commit'ini (`cd64fda`, `dirty: true`) gösterir. O tarihte kök denetimleri arasında koşu manifesti yazan tek betik `alan_doluluk_denetimi.py` idi; tez v136 ve v138 ek denetimleri de manifest yazar.
+Tez v127 ek denetimleri — `scripts/24_tarama_tabanlari.py`, `scripts/25_deney_a_tohum_duyarliligi.py` ve kök denetimi `alan_doluluk_denetimi.py` — özet çıktıları (`outputs/robustness/tarama_tabanlari.json`, `deney_a_tohum_duyarliligi.json` ve `.csv`, `alan_doluluk_denetimi.json`) ve manifestleriyle (`outputs/manifests/manifest_stage24_tarama_tabanlari.json`, `manifest_stage25_deney_a_tohum.json`, `manifest_alan_doluluk_denetimi.json`) birlikte 23 Kasım 2026'da ana dala girmiştir (manifestlerdeki zaman damgaları UTC'dir: 22 Kasım 2026, 23:22–23:23). Bu betikler Python 3.14.4 ortamında koşulmuştur (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.8.0, SciPy 1.17.1, CatBoost 1.2.10). Manifestlerin `git.commit` alanı, betikler henüz commit'lenmemişken çalışılan ağacın üst commit'ini (`cd64fda`, `dirty: true`) gösterir. O tarihte kök denetimleri arasında koşu manifesti yazan tek betik `alan_doluluk_denetimi.py` idi; tez v136 ve v138 ek denetimleri ile `yinelenen_cihaz_denetimi.py` (v0.4.3) de manifest yazar.
 
 Tez v129 ek denetimi — `scripts/26_alinmayan_alan_katkisi.py` — çıktıları (`outputs/robustness/alinmayan_alan_katkisi.json` ve `.csv`) ve manifestiyle (`outputs/manifests/manifest_stage26_alinmayan_alan_katkisi.json`) birlikte 23 Kasım 2026'da eklenmiştir. Betik Python 3.14.4 ortamında koşulmuştur (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.8.0, SciPy 1.17.1, CatBoost 1.2.10). Manifestin `git.commit` alanı, betik henüz commit'lenmemişken çalışılan ağacın üst commit'ini (`48c648f`, `dirty: true`) gösterir. Bu bir duyarlılık analizidir; birincil model ve 77 özellik değişmez. Betik iki denetim yapar ve tutmazsa durur: ham ve model-hazır tablolar aynı sıradadır (41.485 satır); 77 özellikli taban varyantı arşivdeki CatBoost satırını (`outputs/v4/model_comparison_groupkfold.csv`; R² 0,4101) aynen verir.
 
@@ -279,9 +290,9 @@ Kat ataması kaydı (12 Kasım 2026): `kat_atamalari/` (13 arşiv yapılandırma
 
 **Sürüm v0.4.1 (23 Kasım 2026):** Bu sürüm, v0.4.0'dan sonra ana dala giren ve yukarıda sayılan eklerin tamamını tek bir etikette ve Zenodo arşivinde toplar: sürüm kontrolüne sonradan alınan betik 16–18 çıktıları, kök denetim betikleri ve çıktıları, tez v118, v127 ve v129 ek denetimleri (`scripts/19`–`26`), kat ataması kayıtları (`kat_atamalari/`), `scripts/tez_sekilleri_ek.py` ve yeniden üretilen tez şekilleri. Ana hat (01–18) bu sürüm için yeniden koşulmamıştır; 10 Ağustos 2026 koşusunun çıktıları ve manifestleri olduğu gibi durur ve tezde raporlanan değerler (CV R² 0,410 ± 0,016; holdout R² 0,394) değişmemiştir. Sürüme özgü DOI Zenodo kaydında yazılıdır; tüm sürümleri kapsayan DOI (10.5281/zenodo.20829027) en yeni sürüme çözülür.
 
-**Kök denetimlerin lock ortamında yeniden üretimi (23 Kasım 2026):** Kök denetim betikleri koşu-manifesti yazmaz (istisnalar: `alan_doluluk_denetimi.py` ve sonradan eklenen tez v136 ve v138 ek denetimleri). `run_thesis_audits.py` 23 Kasım 2026'da lock ortamında (Python 3.14.4) baştan sona koşulmuştur; o günkü listede 20 betik vardı (`alan_doluluk_denetimi.py` listeye sonradan girmiştir). 20 betiğin 20'si hatasız bitmiş, 19'unun sürüm kontrolündeki çıktıları depodaki hâlleriyle aynı içerikle yeniden üretilmiştir (git karşılaştırması). Tek fark `outputs/robustness/kat_atamasi_denetimi.json` dosyasındadır: depodaki hâli ikinci ortamda (Python 3.13.18, scikit-learn 1.9.1) üretilmiştir; dosyanın ortam alanları ile bu ortamın `GroupKFold` atamasına ve HistGBM'ine bağlı alanları ortama göre değişir. Yeniden üretilen çıktılar depoya yazılmamıştır; depodaki dosyalar ilk koşulara aittir.
+**Kök denetimlerin lock ortamında yeniden üretimi (23 Kasım 2026):** Kök denetim betikleri koşu-manifesti yazmaz (istisnalar: `alan_doluluk_denetimi.py`, sonradan eklenen tez v136 ve v138 ek denetimleri ve `yinelenen_cihaz_denetimi.py`). `run_thesis_audits.py` 23 Kasım 2026'da lock ortamında (Python 3.14.4) baştan sona koşulmuştur; o günkü listede 20 betik vardı (`alan_doluluk_denetimi.py` listeye sonradan girmiştir). 20 betiğin 20'si hatasız bitmiş, 19'unun sürüm kontrolündeki çıktıları depodaki hâlleriyle aynı içerikle yeniden üretilmiştir (git karşılaştırması). Tek fark `outputs/robustness/kat_atamasi_denetimi.json` dosyasındadır: depodaki hâli ikinci ortamda (Python 3.13.18, scikit-learn 1.9.1) üretilmiştir; dosyanın ortam alanları ile bu ortamın `GroupKFold` atamasına ve HistGBM'ine bağlı alanları ortama göre değişir. Yeniden üretilen çıktılar depoya yazılmamıştır; depodaki dosyalar ilk koşulara aittir.
 
-**Manifest özetleri ve satır sonları:** Koşu-manifestlerindeki `output_hashes` alanı, çıktı dosyasının koşu anında diskteki baytlarından hesaplanır. Koşular Windows'ta yapılmıştır ve metin çıktıları (CSV, JSON) çalışma ağacında CRLF satır sonu taşır; depo aynı dosyaları LF ile saklar. v0.4.1'deki 27 manifestte kayıtlı 33 özetin 25'i dosyanın CRLF'li hâline aittir: Linux/macOS klonunda ve GitHub/Zenodo zip arşivinde bu özetler, dosyanın satır sonları CRLF'ye çevrildikten sonra tutar. 23 Kasım 2026 tarihli dört manifestteki 6 özet LF'li hâle aittir ve doğrudan tutar. Kalan 2 özet depoda tutulmayan veri dosyalarına aittir (`data/processed/cleaned_dataset.csv`, `model_ready_dataset.csv`). 09, 10 ve 14 numaralı betiklerin manifestlerinde özet yoktur (sonraki koşuda yazılır). v0.4.2 üç manifest ekler (`manifest_aday_katman_denetimli_liste.json`, `manifest_doi_eksik_alt_kume_olcutleri.json`, `manifest_ref_id_denetimi.json`); bu koşular Linux'ta yapılmıştır ve manifestlerdeki 9 özet dosyaların LF'li hâline aittir, doğrudan tutar. v0.4.2'de toplam 30 manifest ve 42 özet vardır. CRLF'li özeti hesaplamak için:
+**Manifest özetleri ve satır sonları:** Koşu-manifestlerindeki `output_hashes` alanı, çıktı dosyasının koşu anında diskteki baytlarından hesaplanır. Koşular Windows'ta yapılmıştır ve metin çıktıları (CSV, JSON) çalışma ağacında CRLF satır sonu taşır; depo aynı dosyaları LF ile saklar. v0.4.1'deki 27 manifestte kayıtlı 33 özetin 25'i dosyanın CRLF'li hâline aittir: Linux/macOS klonunda ve GitHub/Zenodo zip arşivinde bu özetler, dosyanın satır sonları CRLF'ye çevrildikten sonra tutar. 23 Kasım 2026 tarihli dört manifestteki 6 özet LF'li hâle aittir ve doğrudan tutar. Kalan 2 özet depoda tutulmayan veri dosyalarına aittir (`data/processed/cleaned_dataset.csv`, `model_ready_dataset.csv`). 09, 10 ve 14 numaralı betiklerin manifestlerinde özet yoktur (sonraki koşuda yazılır). v0.4.2 üç manifest ekler (`manifest_aday_katman_denetimli_liste.json`, `manifest_doi_eksik_alt_kume_olcutleri.json`, `manifest_ref_id_denetimi.json`); bu koşular Linux'ta yapılmıştır ve manifestlerdeki 9 özet dosyaların LF'li hâline aittir, doğrudan tutar. v0.4.2'de toplam 30 manifest ve 42 özet vardır. v0.4.3 bir manifest ekler (`manifest_yinelenen_cihaz_denetimi.json`); koşu Windows'ta yapılmıştır, ama betik çıktılarını LF satır sonuyla yazar ve 2 özet doğrudan tutar. v0.4.3'te toplam 31 manifest ve 44 özet vardır; depoda tutulan dosyalara ait 42 özet her push'ta `tests/test_arsiv_sayilari.py` ile denetlenir. CRLF'li özeti hesaplamak için:
 ```bash
 python -c "import hashlib,sys; b=open(sys.argv[1],'rb').read().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'); print(hashlib.sha256(b).hexdigest())" outputs/v4/model_comparison_holdout.csv
 ```
@@ -291,6 +302,29 @@ Tez v136 ek denetimleri — kök denetimleri `aday_katman_denetimli_liste.py` ve
 Tez v138 ek denetimi — kök denetimi `ref_id_denetimi.py` — çıktısı (`outputs/robustness/ref_id_denetimi.json`) ve manifestiyle (`outputs/manifests/manifest_ref_id_denetimi.json`) birlikte 14 Aralık 2026'da eklenmiştir (manifestteki zaman damgası UTC'dir: 14 Aralık 2026, 01:34). Betik Python 3.13.18 ortamında, Linux'ta koşulmuştur (NumPy 2.5.3, pandas 3.0.5). Model eğitilmez: değerler ham dosyadan sayılır ve ortam farkından etkilenmez; ham dosyanın özeti `manifest_alan_doluluk_denetimi.json` içindeki girdi özetiyle aynıdır. Manifestin `git.commit` alanı, betik henüz commit'lenmemişken çalışılan ağacın üst commit'ini (`46044e9`, `dirty: true`) gösterir. Ham dosyada `Ref_ID` kolonu 43.398 kayıtta 43.398 ayrı değer taşır (temiz kümede 41.485 kayıtta 41.485). Yayın kimliği `Ref_DOI_number` alanındadır: ham dosyada 43.112 kayıtta dolu, 7.454 kanonik DOI; bir yayının kayıt sayısı medyan 4, en çok 127'dir. `Ref_ID` grup anahtarı yapılırsa her kayıt tek başına bir grup olur. Hattın grup anahtarı kanonik `Ref_DOI_number`'dır (temiz kümede 7.353 grup). Sayım bu deponun ham dosyasına aittir; grup anahtarını `Ref_ID` olarak bildiren bir çalışmanın (tez Tablo 2.1: Gholamrezaei Sarvelat vd., 2026) anahtarı nasıl kurduğunu göstermez.
 
 **Sürüm v0.4.2 (15 Aralık 2026):** Bu sürüm yeni bir hat koşusu değildir. v0.4.1'e, yukarıda sayılan tez v136 ve v138 ek denetimlerini ekler: üç kök denetim betiği (`aday_katman_denetimli_liste.py`, `doi_eksik_alt_kume_olcutleri.py`, `ref_id_denetimi.py`), çıktıları ve manifestleri, katman sırası denetimli birincil aday ataması (`primary_designation_katman.json`; 378 aday), bir test dosyası (toplam 41 test) ve belge düzeltmeleri. Ana hat (01–18) ve ek betikler (19–26) bu sürüm için yeniden koşulmamıştır; model, CatBoost aday puanları ve tezde raporlanan değerler (CV R² 0,410 ± 0,016; holdout R² 0,394) değişmemiştir. v0.4.0–v0.4.1 birincil listesi (`candidates_compat_N5.csv`, 504 aday; `primary_designation.json`) arşivde değişmeden durur. Sürüme özgü DOI Zenodo kaydında yazılıdır; tüm sürümleri kapsayan DOI (10.5281/zenodo.20829027) en yeni sürüme çözülür.
+
+**Sürüm v0.4.3 (16 Aralık 2026):** Bu sürüm modeli, aday listelerini ve tezde raporlanan değerleri değiştirmez (CV R² 0,410 ± 0,016; holdout R² 0,394; 756 aday; birincil liste 378 aday); sürüm kontrolündeki çıktılar, "Küçük ekler" maddesindeki iki betiğinki dışında ilk koşularına aittir. Kodu sadeleştirir, testleri genişletir ve bir kök denetimi ekler:
+- **Ortak işlevler:** DOI normalleştirme, kat ve holdout bölmesi betiklerde yinelenmez; `src/perovskite_ml/utils/doi.py` ve `src/perovskite_ml/validation/splits.py` dosyalarından gelir. DOI'si olmayan kayıtların etiketi ve rastgelelik tohumu bütün betiklerde aynıdır.
+- **Uyarılar:** 3. adımın seçtiği model kurulu değilse ya da aday uzayındaki bir sütun modelin özellikleri arasında yoksa, önceden sessiz geçen geri düşüş artık uyarı verir.
+- **Hat koşturucusu:** `run_all.py --all`, sürüm kontrolündeki hat çıktılarının tamamını üretir (30 betik). Ham dosyadaki yayın listesini üreten `scripts/ham_veri_doi_manifesti.py` eklenmiştir.
+- **Yinelenen cihazlar:** kök denetimi `yinelenen_cihaz_denetimi.py`, ölçümleri ve yığını birebir aynı olup farklı yayınlarda yer alan kayıtları sayar ve holdout ölçütlerine etkilerini hesaplar (tez Bölüm 5.7).
+- **Küçük ekler:** `aday_esik_duyarliligi.py` çeşitlendirilmiş ilk 30 örtüşmesini de yazar. `thesis_data_analysis.py` yayın başına ortalama kayıt sayısını yalnızca DOI'si olan 41.284 kayıttan hesaplar (5,62; önceki 5,64, DOI'si olmayan 201 kaydı da paya katıyordu).
+- **Testler:** 41 testten 76 teste çıkılmıştır.
+
+Sürüme özgü DOI Zenodo kaydında yazılıdır; tüm sürümleri kapsayan DOI (10.5281/zenodo.20829027) en yeni sürüme çözülür.
+
+**Hattın ham veriden yeniden koşusu (16 Aralık 2026):** v0.4.3'ün kodu lock ortamında (Python 3.14.4, Windows) ham CSV'den ve boş bir `outputs/` klasöründen başlanarak baştan sona koşulmuştur: `run_all.py --all` (30 betik; kayıtlı kat atamaları `PEROVSKITE_KAT_DOGRULA=1` ile denetlenerek) ve `run_thesis_audits.py` (25 betik). 55 betiğin tamamı hatasız ve uyarısız bitmiş, sürüm kontrolündeki 143 çıktının tamamı üretilmiştir. Üretilen dosyalar depoya yazılmamış, depodakilerle karşılaştırılmıştır:
+- **CSV, JSON ve metin çıktıları (94 dosya):** 85'i aynı içeriktedir. Farklı çıkan 9 dosya aşağıdaki tablodadır.
+- **Görseller (18 dosya):** 15'i bayt düzeyinde aynıdır (5'i lock ortamındaki matplotlib 3.10.9 ile, 10'u depodaki hâllerini çizen matplotlib 3.11.2 ile). Kalan üç SHAP görselinde değerler aynıdır; yerleşim ve noktaların dikey saçılımı farklıdır.
+- **Koşu-manifestleri (31 dosya):** her koşuda değişen zaman, commit, sürüm ve dosya özeti alanları dışında iki fark vardır. 09, 10 ve 14 numaralı betikler artık çıktı listesini de yazar. Betik 20'nin kaydettiği ortalama aday tavanı değişmiştir (tablonun ilk satırı).
+
+| Farklı çıkan dosya (`outputs/` altında) | Neden | Ne değişiyor |
+|---|---|---|
+| `robustness/aday_tahminleri_4model.csv`, `aday_model_duyarliligi.json`, `aday_model_ortalamasi_ilk30.csv` | Betik 20'nin depodaki çıktıları ikinci ortama aittir; HistGBM ve XGBoost aday puanları ortama duyarlıdır | CatBoost ve LightGBM puanları 756 adayın hepsinde aynıdır. CatBoost'un filtresiz ilk 30 adayından 19–21'i öteki modellerin listesinde de yer alır (depoda 20–23). Filtresiz tavan 17,95–18,66 (depoda 17,95–18,74), dört model ortalamasında 18,32 (depoda 18,29) |
+| `robustness/aday_katman_denetimli_liste.json`, `candidates_full/candidates_katman_bayraklari.csv`, `candidates_full/top30_compat_N5_katman.csv` | Betik 20'nin aday puanlarını okur | Birincil listenin adayları ve sırası aynıdır. Çeşitlendirilmiş ilk 10 adayın (tez Tablo 4.8) dört model ortalamaları 0,1 puandan az değişir. Dört modelin ilk 10'unda ortak aday 8 yerine 7'dir (yedisi de önceki sekizin içindedir), ilk 30'unda 18 yerine 20'dir |
+| `robustness/kat_atamasi_denetimi.json` | Depodaki çıktı ikinci ortama aittir | Ortam alanları, o ortamın `GroupKFold` ataması ve HistGBM kat değerleri |
+| `nested/nested_results.json` | Koşu süresi | `elapsed_sec` |
+| `v4/model_comparison_groupkfold.csv` | Kayan nokta yuvarlaması | Random Forest satırında R² ortalaması ve standart sapması 10⁻¹⁶ düzeyinde |
 
 Not: Depo geçmişi 17 Ekim 2026'da yalnızca commit üst verisi (yazar kimliği, mesaj sonundaki araç satırları) için yeniden yazılmıştır; ağaç içerikleri ve dosya özetleri değişmemiştir. Manifestler yeniden yazımdan önceki commit kimliğini (d6ce55f) kaydeder; bunun yeni karşılığı 6eba260, tezin atıf yaptığı v0.4.0 sürümünün eski kimliği f65ed93, yeni kimliği f2bf182'dir.
 
@@ -306,5 +340,5 @@ Bu çalışmaya atıf için `CITATION.cff` dosyasına bakın.
 ## Yazılım mühendisliği katmanları
 - **Veri-doğrulama / şema** (`validation/schema.py`): hat çalışmadan önce veri sözleşmesini denetler; **model-ready içinde ölçüm-sonrası (sızıntı) kolonu kalmışsa hattı durdurur** (Breck vd., 2019 operasyonel hâli).
 - **Run-manifest** (`utils/manifest.py`): her aşama için timestamp, seed, paket sürümleri, satır/özellik sayıları ve çıktı listesini JSON olarak yazar (Sculley vd., 2015 — provenans/tekrar üretilebilirlik).
-- **Testler** (`tests/`): kompozisyon vektörizasyonu, özellik inşası, **şema/sızıntı kontrolü**, **DOI-grup ayrım ayrıklığı**, **aday uzayı sayısı (756)**.
+- **Testler** (`tests/`): kompozisyon vektörizasyonu, özellik inşası, **şema/sızıntı kontrolü**, **DOI-grup ayrım ayrıklığı**, **aday uzayı sayısı (756)**, **tezin başlık sayıları**, **depo kuralları**.
 - **Paketleme**: `pyproject.toml` (`pip install -e .`, `pytest`).

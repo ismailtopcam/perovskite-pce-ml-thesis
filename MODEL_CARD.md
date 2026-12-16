@@ -1,7 +1,7 @@
 # Model Kartı — Perovskit PCE Tahmin Modeli (CatBoost)
 
 *Biçim: Mitchell vd. (2019) "Model Cards for Model Reporting" uyarlaması.*
-*Son güncelleme: Aralık 2026 (v0.4.2; model ve raporlanan değerler v0.4.0 / 1-C yeniden-doğrulama koşusuna aittir) · İsmailTopçam_Tez_2026 ile uyumlu.*
+*Son güncelleme: Aralık 2026 (v0.4.3; model ve raporlanan değerler v0.4.0 / 1-C yeniden-doğrulama koşusuna aittir) · İsmailTopçam_Tez_2026 ile uyumlu.*
 
 ## Model kimliği
 
@@ -10,7 +10,7 @@
 | Model türü | CatBoostRegressor (gradyan-artırmalı karar ağaçları) |
 | Hiperparametreler | iterations=500, depth=6, learning_rate=0.05, seed=42 (test/holdout'a bakılmadan baştan sabitlendi; grup-güvenli ızgara araması aynı yapılandırmayı seçti — tez Bölüm 4.8) |
 | Eğitim ortamı | Python 3.14.4, catboost 1.2.10, scikit-learn 1.8.0 (tam liste: `requirements-lock.txt` ve `outputs/manifests/`) |
-| Kod sürümü | Bu depo (v0.4.2; model ve raporlanan değerler v0.4.0 koşusuna aittir, değişmemiştir); kalıcı arşiv — tüm sürümleri kapsayan Zenodo DOI: 10.5281/zenodo.20829027 |
+| Kod sürümü | Bu depo (v0.4.3; model ve raporlanan değerler v0.4.0 koşusuna aittir, değişmemiştir); kalıcı arşiv — tüm sürümleri kapsayan Zenodo DOI: 10.5281/zenodo.20829027 |
 | Dağıtılan artefakt | Web uygulamasındaki `data_app/model.cbm` — SHA-256: `a260d88e6c018e1263ba5f742600c0e70a1b15041a590cc8e02222df0f8f0af3` (v0.4.0 kanonik-DOI eğitim bölmesiyle üretildi; 10 Ağustos 2026'da dağıtıldı) |
 
 ## Eğitim verisi
@@ -48,7 +48,7 @@
 2. **Etiket gürültüsü tabanı (yaklaşık):** tekrar eden reçetelerdeki yayınlar-arası saçılım, hesap varsayımına göre 2,3–3,6 puan aralığında bir taban RMSE ve 0,52–0,81 aralığında bir tavan R² ima eder (homoskedastik kestirim: 3,6 / 0,52; yayın-ağırlıklı: 3,3 / 0,58; kapsam: kayıtların ~%42'si — betik 17, tez Tablo 5.1). Taban kesin bir sınır değil yaklaşık bir kıyas noktasıdır.
 3. **Uygulanabilirlik alanı ayrıştırmıyor:** özellik-uzayı kNN mesafesi holdout hatasını ayırt etmedi (MAE iç 3,23, dış 2,89) — mesafe bir güven skoru değildir (tez Bölüm 4.10).
 4. **Tek-eklemli rejim:** eğitim verisi tek-eklemli hücre ağırlıklıdır; gözlemli band gap değerlerinin yalnızca %6,2'si ≥1,70 eV. Tandem üst-hücre bölgesi kapsam dışıdır.
-5. **DOI anahtarı (v0.4.0'da çözüldü):** v0.3.x'teki 44 büyük/küçük-harf varyantı ana hatta kanonik anahtara birleştirilmiştir; kat/holdout sınırı aşan kayıt kalmamıştır. Ham-anahtar (v0.3.x) davranışı duyarlılık katmanında korunur: GKF R² ham 0,413 ± 0,006; kanonik 0,410 ± 0,016 (tez Bölüm 5.7).
+5. **DOI anahtarı (v0.4.0'da çözüldü):** v0.3.x'teki 44 büyük/küçük-harf varyantı ana hatta kanonik anahtara birleştirilmiştir; kat/holdout sınırı aşan kayıt kalmamıştır. Ham-anahtar (v0.3.x) davranışı duyarlılık katmanında korunur: GKF R² ham 0,413 ± 0,006; kanonik 0,410 ± 0,016 (tez Bölüm 5.7). DOI anahtarı, aynı cihazın iki ayrı yayında raporlanmasını görmez: dört ölçümü ve yığın dizilimi birebir aynı olup farklı yayınlarda yer alan 243 kayıt vardır. Holdout kümesinde bunlardan, eğitimde eşi bulunan 49 kayıt yer alır (%0,6); çıkarıldıklarında holdout R² 0,3936'dan 0,3931'e iner (`outputs/robustness/yinelenen_cihaz_denetimi.json`).
 6. **Karşılaştırma modellerinde LightGBM parametre davranışı:** `subsample=0.8` yapılandırılmış olsa da `bagging_freq` verilmediğinden satır alt-örneklemesi LightGBM'de fiilen devre dışıdır; yalnızca kolon alt-örneklemesi (`colsample_bytree=0.8`) etkindir. Arşivlenmiş koşuların tekrar üretilebilirliği için parametre bilerek değiştirilmemiştir (`src/perovskite_ml/models/registry.py` içinde belgelidir; tez Bölüm 3.9). Nihai model (CatBoost) bu durumdan etkilenmez.
 7. **CatBoost kurulum notu:** adil karşılaştırma için tüm modeller ortak one-hot sayısal matrisle eğitilir; CatBoost'a `cat_features` verilmez, dolayısıyla yerleşik kategorik hedef istatistikleri devrede değildir. `boosting_type` belirtilmediğinden bu veri boyutunda CPU varsayılanı `Plain` olarak çözümlenir (ampirik olarak doğrulandı); koşuda Ordered boosting kullanılmaz. Bu kurulumda CatBoost'un ayırt edici yönleri simetrik ağaç yapısı ve varsayılan düzenlileştirmedir (tez Bölüm 3.9).
 
