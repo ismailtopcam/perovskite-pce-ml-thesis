@@ -1,0 +1,117 @@
+{
+ "girdi": [
+  "data/raw/Perovskite_database_content_all_data.csv",
+  "data/processed/model_ready_dataset.csv",
+  "outputs/v4/best_model_holdout_predictions.csv"
+ ],
+ "yontem": "Temiz kumede, anahtar kolonlari birebir ayni olup en az iki ayri kanonik DOI'ye yayilan kayitlar. Holdout olcutleri arsivlenmis tahminlerden hesaplanir; model kosulmaz. R2 her alt kumede o alt kumenin kendi ortalamasina goredir.",
+ "kapsam_siniri": "Ayni degerler ayni cihazi kanitlamaz; rastlantisal esitlik de sayilir. Degerleri iki yayinda farkli yuvarlanmis ayni cihaz ise gorulmez.",
+ "n_temiz": 41485,
+ "n_holdout": 8355,
+ "birincil_r2_bootstrap_nokta_R2": 0.393612,
+ "olcum_ve_yigin": {
+  "anahtar": [
+   "JV_default_PCE",
+   "JV_default_Voc",
+   "JV_default_Jsc",
+   "JV_default_FF",
+   "Cell_stack_sequence"
+  ],
+  "anahtari_dolu_kayit": 39798,
+  "demet": 118,
+  "kayit": 243,
+  "yayin": 141,
+  "ayni_bas_yazarli_demet": 75,
+  "doi_eksik_kayit": 0,
+  "holdout": {
+   "egitimde_esi_olan_kayit": 49,
+   "pay": 0.005865,
+   "bu_kayitlarin_yayini": 32,
+   "bu_yayinlarin_holdout_kaydi": 193
+  },
+  "capraz_dogrulama": {
+   "kat_sinirini_asan_demet": 98,
+   "bu_demetlerdeki_kayit": 203
+  },
+  "olcutler": {
+   "test_kumesi": {
+    "n": 8355,
+    "R2": 0.393612,
+    "MAE": 3.15033,
+    "RMSE": 4.102896
+   },
+   "yalniz_esi_olanlar": {
+    "n": 49,
+    "R2": 0.50316,
+    "MAE": 2.652797,
+    "RMSE": 3.313758
+   },
+   "esi_olanlar_cikinca": {
+    "n": 8306,
+    "R2": 0.393087,
+    "MAE": 3.153266,
+    "RMSE": 4.107101,
+    "R2_farki": -0.000525
+   },
+   "bu_yayinlar_cikinca": {
+    "n": 8162,
+    "R2": 0.391109,
+    "MAE": 3.163324,
+    "RMSE": 4.118736,
+    "R2_farki": -0.002503
+   }
+  }
+ },
+ "yalniz_olcum": {
+  "anahtar": [
+   "JV_default_PCE",
+   "JV_default_Voc",
+   "JV_default_Jsc",
+   "JV_default_FF"
+  ],
+  "anahtari_dolu_kayit": 40063,
+  "demet": 254,
+  "kayit": 537,
+  "yayin": 358,
+  "ayni_bas_yazarli_demet": 110,
+  "doi_eksik_kayit": 0,
+  "holdout": {
+   "egitimde_esi_olan_kayit": 97,
+   "pay": 0.01161,
+   "bu_kayitlarin_yayini": 69,
+   "bu_yayinlarin_holdout_kaydi": 486
+  },
+  "capraz_dogrulama": {
+   "kat_sinirini_asan_demet": 212,
+   "bu_demetlerdeki_kayit": 451
+  },
+  "olcutler": {
+   "test_kumesi": {
+    "n": 8355,
+    "R2": 0.393612,
+    "MAE": 3.15033,
+    "RMSE": 4.102896
+   },
+   "yalniz_esi_olanlar": {
+    "n": 97,
+    "R2": 0.413805,
+    "MAE": 2.85006,
+    "RMSE": 3.483163
+   },
+   "esi_olanlar_cikinca": {
+    "n": 8258,
+    "R2": 0.393204,
+    "MAE": 3.153857,
+    "RMSE": 4.10962,
+    "R2_farki": -0.000408
+   },
+   "bu_yayinlar_cikinca": {
+    "n": 7869,
+    "R2": 0.391897,
+    "MAE": 3.177882,
+    "RMSE": 4.140863,
+    "R2_farki": -0.001715
+   }
+  }
+ }
+}

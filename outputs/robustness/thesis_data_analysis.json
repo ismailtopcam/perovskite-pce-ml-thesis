@@ -26,8 +26,9 @@
  "D7": {
   "doi_kolonu": "Ref_DOI_number",
   "n_kayit": 41485,
+  "n_kayit_doi_olan": 41284,
   "n_grup": 7352,
-  "ortalama_grup_boyutu": 5.643,
+  "ortalama_grup_boyutu": 5.615,
   "medyan_grup_boyutu": 4.0,
   "ceyreklikler": {
    "p50": 4.0,
@@ -39,7 +40,7 @@
   "maks_grup_boyutu": 127,
   "n_singleton": 681,
   "pct_singleton": 9.26,
-  "en_buyuk_pct1_grup_kayit_payi_pct": 7.07
+  "en_buyuk_pct1_grup_kayit_payi_pct": 7.1
  },
  "D1": {
   "pce_kolonu": "JV_default_PCE",

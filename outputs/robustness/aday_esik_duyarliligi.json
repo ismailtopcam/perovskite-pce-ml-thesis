@@ -5,25 +5,29 @@
       "destekli_aday": 672,
       "tahmin_tavani": 17.93,
       "ilk30_medyan": 17.2,
-      "ilk30_N5_ortusme": 28
+      "ilk30_N5_ortusme": 28,
+      "ilk30_cesitli_N5_ortusme": 30
     },
     "N>=3": {
       "destekli_aday": 546,
       "tahmin_tavani": 17.93,
       "ilk30_medyan": 17.2,
-      "ilk30_N5_ortusme": 30
+      "ilk30_N5_ortusme": 30,
+      "ilk30_cesitli_N5_ortusme": 30
     },
     "N>=5": {
       "destekli_aday": 504,
       "tahmin_tavani": 17.93,
       "ilk30_medyan": 17.2,
-      "ilk30_N5_ortusme": 30
+      "ilk30_N5_ortusme": 30,
+      "ilk30_cesitli_N5_ortusme": 30
     },
     "N>=10": {
       "destekli_aday": 462,
       "tahmin_tavani": 17.93,
       "ilk30_medyan": 17.2,
-      "ilk30_N5_ortusme": 30
+      "ilk30_N5_ortusme": 30,
+      "ilk30_cesitli_N5_ortusme": 30
     }
   }
 }

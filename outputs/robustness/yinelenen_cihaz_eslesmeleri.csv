@@ -1,0 +1,244 @@
+demet,bolme,kat,doi,JV_default_PCE,JV_default_Voc,JV_default_Jsc,JV_default_FF,Cell_stack_sequence
+1,egitim,5,10.1002/pssa.201800409,0.09,0.723,0.38,0.331,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+1,holdout,4,10.1557/adv.2018.514,0.09,0.723,0.38,0.331,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+2,egitim,5,10.1002/pssa.201800409,0.16,0.725,0.58,0.38,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+2,egitim,5,10.1002/pssa.201800409,0.16,0.725,0.58,0.38,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+2,holdout,4,10.1557/adv.2018.514,0.16,0.725,0.58,0.38,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+3,holdout,5,10.1021/acs.jpclett.6b00118,1.86,0.273,17.36,0.391,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PTAA | Au
+3,egitim,1,10.1021/acsenergylett.6b00513,1.86,0.273,17.36,0.391,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PTAA | Au
+4,egitim,4,10.1117/12.2257204,3.04,0.82,11.93,0.31,SLG | ITO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+4,egitim,2,10.7567/jjap.55.04es07,3.04,0.82,11.93,0.31,SLG | ITO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+5,egitim,2,10.1039/c8cp04162h,3.52,0.68,6.79,0.762,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | M:ON | Au
+5,egitim,5,10.1039/c8cp91904f,3.52,0.68,6.79,0.762,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | M:ON | Au
+6,egitim,2,10.1007/s10854-016-5351-2,3.74,0.63,12.31,0.48,SLG | ITO | TiO2-c | Perovskite | Au
+6,holdout,5,10.1088/2053-1591/3/4/045022,3.74,0.63,12.31,0.48,SLG | ITO | TiO2-c | Perovskite | Au
+7,holdout,5,10.1038/nphoton.2013.80,4.2,0.92,10.5,0.437,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PCDTBT | Au
+7,holdout,4,10.1039/c4cc06338d,4.2,0.92,10.5,0.437,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PCDTBT | Au
+8,egitim,4,10.1002/aenm.201401855,4.63,0.8,9.41,0.618,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | BCP | Ag
+8,egitim,3,10.1002/aenm.201500436,4.63,0.8,9.41,0.618,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | BCP | Ag
+9,egitim,2,10.1039/c8cp04162h,5.14,0.85,10.61,0.5720000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P:OO | Au
+9,egitim,5,10.1039/c8cp91904f,5.14,0.85,10.61,0.5720000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P:OO | Au
+10,egitim,3,10.1016/j.cplett.2019.136822,5.16,0.833,17.77,0.349,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+10,egitim,3,10.3390/coatings8120461,5.16,0.833,17.77,0.349,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+11,egitim,2,10.1039/c8cp04162h,5.28,0.65,12.49,0.647,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P:ON | Au
+11,egitim,5,10.1039/c8cp91904f,5.28,0.65,12.49,0.647,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P:ON | Au
+12,holdout,5,10.1038/nphoton.2013.80,5.3,0.77,10.3,0.667,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PCPDTBT | Au
+12,holdout,4,10.1039/c4cc06338d,5.3,0.77,10.3,0.667,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | PCPDTBT | Au
+13,egitim,4,10.1002/aenm.201401855,5.58,0.79,11.3,0.627,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | BCP | Ag
+13,egitim,3,10.1002/aenm.201500436,5.58,0.79,11.3,0.627,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | BCP | Ag
+14,egitim,5,10.1021/acsenergylett.7b00751,6.4,0.927,11.2,0.613,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+14,egitim,2,10.1021/acsenergylett.9b00937,6.4,0.927,11.2,0.613,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+15,egitim,1,10.1002/adma.201903721,6.48,0.5529999999999999,18.1,0.647,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Ag
+15,holdout,3,10.1021/acs.jpclett.0c00923,6.48,0.5529999999999999,18.1,0.647,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Ag
+16,egitim,5,10.1039/c5ta08262e,6.51,0.92,16.11,0.4379999999999999,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Au
+16,egitim,4,10.1039/c6ta05053k,6.51,0.92,16.11,0.4379999999999999,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Au
+17,egitim,5,10.1021/acsenergylett.7b00751,6.6,0.921,12.8,0.5539999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+17,egitim,2,10.1021/acsenergylett.9b00937,6.6,0.921,12.8,0.5539999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+18,egitim,4,10.1039/c5nr07091k,6.88,0.85,18.3,0.44,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Carbon
+18,egitim,1,10.1039/c6ta02851a,6.88,0.85,18.3,0.44,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Carbon
+19,holdout,5,10.1016/j.apsusc.2017.04.153,7.09,0.8440000000000001,12.47,0.6729999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Au
+19,egitim,2,10.1016/j.jechem.2016.03.021,7.09,0.8440000000000001,12.47,0.6729999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Au
+20,holdout,2,10.1016/j.spmi.2017.12.015,7.41,0.86,17.02,0.488,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+20,egitim,3,10.1021/acsami.8b17338,7.41,0.86,17.02,0.488,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+21,egitim,2,10.1039/c8cp04162h,7.48,0.89,12.81,0.655,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | M:OO | Au
+21,egitim,5,10.1039/c8cp91904f,7.48,0.89,12.81,0.655,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | M:OO | Au
+22,egitim,5,10.1021/acsenergylett.7b00751,7.7,0.962,13.4,0.598,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+22,egitim,2,10.1021/acsenergylett.9b00937,7.7,0.962,13.4,0.598,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+23,egitim,2,10.1039/c4ta05352d,7.8,0.85,17.15,0.5379999999999999,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+23,egitim,5,10.1039/c7ta90054f,7.8,0.85,17.15,0.5379999999999999,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+24,egitim,4,10.1117/12.2257204,7.85,0.86,17.45,0.52,SLG | ITO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+24,egitim,2,10.7567/jjap.55.04es07,7.85,0.86,17.45,0.52,SLG | ITO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+25,egitim,2,10.1007/s10854-018-0262-z,7.95,0.69,15.13,0.61,SLG | FTO | TiO2-nw | Perovskite | Spiro-MeOTAD | Ag
+25,egitim,5,10.1016/j.tsf.2018.02.022,7.95,0.69,15.13,0.61,SLG | FTO | TiO2-nw | Perovskite | Spiro-MeOTAD | Ag
+26,holdout,1,10.1039/c5ta04904k,8.0,0.778,15.2,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+26,egitim,3,10.3390/cryst7080252,8.0,0.778,15.2,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+27,egitim,4,10.1007/s13233-020-8054-8,8.0,0.93,13.65,0.63,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+27,egitim,2,10.1016/j.optmat.2019.04.014,8.0,0.93,13.65,0.63,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+28,egitim,2,10.1007/s10854-018-0262-z,8.26,0.784,16.9,0.62,SLG | FTO | TiO2-nw | Perovskite | Spiro-MeOTAD | Ag
+28,egitim,3,10.1016/j.jallcom.2018.08.279,8.26,0.784,16.9,0.62,SLG | FTO | TiO2-nw | Perovskite | Spiro-MeOTAD | Ag
+29,egitim,5,10.1021/acsenergylett.7b00751,8.3,0.938,14.3,0.622,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+29,egitim,2,10.1021/acsenergylett.9b00937,8.3,0.938,14.3,0.622,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | P3HT | Au
+30,egitim,5,10.1016/j.jallcom.2016.04.194,8.63,0.98,20.97,0.42,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+30,egitim,3,10.1088/1757-899x/182/1/012001,8.63,0.98,20.97,0.42,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+31,egitim,2,10.1039/c4ta05352d,8.7,0.89,17.76,0.552,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | PFN | Al
+31,egitim,5,10.1039/c7ta90054f,8.7,0.89,17.76,0.552,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | PFN | Al
+32,holdout,1,10.1039/c5ta04904k,8.9,0.878,14.2,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+32,egitim,3,10.3390/cryst7080252,8.9,0.878,14.2,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+33,egitim,4,10.1021/nn404323g,8.94,0.84,14.8,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+33,egitim,4,10.1021/nn5014879,8.94,0.84,14.8,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+34,holdout,4,10.1246/cl.160281,9.08,0.92,13.71,0.72,SLG | ITO | ZnO-c | Perovskite | Spiro-MeOTAD | Au
+34,egitim,3,10.15541/jim20160218,9.08,0.92,13.71,0.72,SLG | ITO | ZnO-c | Perovskite | Spiro-MeOTAD | Au
+35,egitim,4,10.1021/nn404323g,9.3,0.84,15.35,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+35,egitim,4,10.1021/nn5014879,9.3,0.84,15.35,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+36,egitim,4,10.1016/j.solener.2020.06.016,9.34,0.91,20.64,0.54,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+36,holdout,2,10.1039/c8ta12139g,9.34,0.91,20.64,0.54,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+37,egitim,5,10.1039/c6ra28669k,9.5,0.8,19.2,0.62,SLG | FTO | TiO2-c | TiO2-nw | Perovskite | Spiro-MeOTAD | Au
+37,egitim,3,10.1186/s11671-016-1811-0,9.5,0.8,19.2,0.62,SLG | FTO | TiO2-c | TiO2-nw | Perovskite | Spiro-MeOTAD | Au
+38,egitim,4,10.1021/nn404323g,9.5,0.84,15.74,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+38,egitim,4,10.1021/nn5014879,9.5,0.84,15.74,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+39,egitim,4,10.1021/nn404323g,9.69,0.85,16.07,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+39,egitim,4,10.1021/nn5014879,9.69,0.85,16.07,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+40,egitim,3,10.1016/j.orgel.2016.05.004,9.73,0.85,16.51,0.693,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | DEPT-SC | Au
+40,holdout,3,10.1039/c6ta00032k,9.73,0.85,16.51,0.693,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | DEPT-SC | Au
+41,holdout,5,10.1016/j.jallcom.2016.11.143,9.77,0.72,17.63,0.77,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Ag
+41,holdout,5,10.1016/j.jallcom.2016.11.143,9.77,0.72,17.63,0.77,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Ag
+41,egitim,2,10.3390/en10050599,9.77,0.72,17.63,0.77,SLG | ITO | PEDOT:PSS | Perovskite | C60 | BCP | Ag
+42,egitim,2,10.1016/j.solmat.2019.03.045,10.2,0.8809999999999999,18.39,0.63,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+42,holdout,2,10.1021/acsami.9b17552,10.2,0.8809999999999999,18.39,0.63,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+43,holdout,5,10.1016/j.ijleo.2017.09.100,10.2,0.94,19.2,0.57,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+43,holdout,5,10.1016/j.ijleo.2017.09.100,10.2,0.94,19.2,0.57,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+43,egitim,2,10.1117/12.2247659,10.2,0.94,19.2,0.57,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+44,egitim,2,10.1002/pssa.201532944,10.2,1.03,15.75,0.629,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+44,egitim,1,10.1021/acs.jpclett.5b01177,10.2,1.03,15.75,0.629,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+45,egitim,2,10.1016/j.cej.2017.08.045,10.6,0.99,18.35,0.583,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+45,egitim,4,10.1016/j.electacta.2017.03.192,10.6,0.99,18.35,0.583,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+46,egitim,2,10.1016/j.electacta.2018.04.178,10.7,0.88,21.4,0.57,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+46,holdout,1,10.3390/mi10040266,10.7,0.88,21.4,0.57,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+47,egitim,2,10.1039/c6ta11181e,10.76,0.695,28.37,0.546,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ag
+47,egitim,3,10.1117/12.2275492,10.76,0.695,28.37,0.546,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ag
+48,egitim,5,10.1039/c6ra28669k,10.9,0.82,20.5,0.65,SLG | FTO | TiO2-c | TiO2-nw | Perovskite | Spiro-MeOTAD | Au
+48,egitim,3,10.1186/s11671-016-1811-0,10.9,0.82,20.5,0.65,SLG | FTO | TiO2-c | TiO2-nw | Perovskite | Spiro-MeOTAD | Au
+49,egitim,1,10.1016/j.surfcoat.2018.09.072,11.0,0.98,18.5,0.605,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+49,egitim,4,10.1016/j.surfcoat.2019.07.010,11.0,0.98,18.5,0.605,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+50,egitim,2,10.1063/1.4989560,11.06,0.937,20.0,0.59,SLG | FTO | Perovskite | Spiro-MeOTAD | Ag
+50,egitim,1,10.1063/1.5004627,11.06,0.937,20.0,0.59,SLG | FTO | Perovskite | Spiro-MeOTAD | Ag
+51,egitim,4,10.1007/s13233-020-8054-8,11.1,0.94,17.9,0.66,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+51,egitim,2,10.1016/j.optmat.2019.04.014,11.1,0.94,17.9,0.66,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+52,egitim,2,10.1016/j.dyepig.2018.07.025,11.2,1.0,18.1,0.62,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+52,holdout,5,10.1016/j.jechem.2019.08.012,11.2,1.0,18.1,0.62,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+53,holdout,5,10.1021/acs.jpclett.5b00408,11.25,0.82,18.08,0.76,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+53,egitim,3,10.1021/jz502429u,11.25,0.82,18.08,0.76,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+54,holdout,4,10.1007/s12274-014-0592-y,11.46,0.911,18.25,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+54,egitim,3,10.1016/j.dyepig.2016.10.018,11.46,0.911,18.25,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+55,egitim,2,10.1016/j.cej.2017.08.045,11.46,0.99,21.72,0.531,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+55,egitim,4,10.1016/j.electacta.2017.03.192,11.46,0.99,21.72,0.531,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+56,egitim,1,10.1063/1.5109699,11.47,0.91,20.03,0.63,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+56,egitim,5,10.1063/1.5120307,11.47,0.91,20.03,0.63,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+57,egitim,2,10.1063/1.4989560,11.77,0.95,20.64,0.601,SLG | FTO | Perovskite | Spiro-MeOTAD | Ag
+57,egitim,1,10.1063/1.5004627,11.77,0.95,20.64,0.601,SLG | FTO | Perovskite | Spiro-MeOTAD | Ag
+58,egitim,3,10.1016/j.saa.2018.09.005,11.87,0.9,17.8,0.741,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca | Al
+58,egitim,2,10.1016/j.solener.2017.03.005,11.87,0.9,17.8,0.741,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca | Al
+59,holdout,5,10.1021/acs.jpclett.5b00408,11.91,0.92,20.52,0.63,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+59,egitim,3,10.1021/jz502429u,11.91,0.92,20.52,0.63,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+60,egitim,1,10.1002/adma.201706975,12.06,1.02,21.88,0.54,SLG | FTO | TiO2-c | Perovskite | Carbon
+60,holdout,5,10.1002/adma.201804637,12.06,1.02,21.88,0.54,SLG | FTO | TiO2-c | Perovskite | Carbon
+61,egitim,3,10.1021/jz501392m,12.2,0.933,18.2,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+61,holdout,2,10.1021/jz502009r,12.2,0.933,18.2,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+62,egitim,3,10.1021/jz501392m,12.2,0.95,17.9,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+62,holdout,2,10.1021/jz502009r,12.2,0.95,17.9,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+63,holdout,5,10.1021/acs.jpclett.5b00408,12.27,0.89,18.8,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+63,egitim,3,10.1021/jz502429u,12.27,0.89,18.8,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+64,egitim,2,10.1039/c4ta05352d,12.4,0.97,20.4,0.625,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+64,egitim,5,10.1039/c7ta90054f,12.4,0.97,20.4,0.625,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+65,egitim,3,10.1021/jz501392m,12.5,0.939,18.5,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+65,holdout,2,10.1021/jz502009r,12.5,0.939,18.5,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+66,egitim,3,10.1016/j.matlet.2015.05.106,12.5,0.948,19.1,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+66,holdout,4,10.1039/c6ta04600b,12.5,0.948,19.1,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+67,egitim,2,10.1039/c4ta05352d,12.5,0.98,20.47,0.621,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+67,egitim,5,10.1039/c7ta90054f,12.5,0.98,20.47,0.621,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+68,egitim,1,10.1016/j.surfcoat.2018.09.072,12.8,1.01,23.8,0.532,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+68,egitim,4,10.1016/j.surfcoat.2019.07.010,12.8,1.01,23.8,0.532,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+69,egitim,2,10.1016/j.solmat.2019.03.045,13.03,0.91,22.39,0.64,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+69,holdout,2,10.1021/acsami.9b17552,13.03,0.91,22.39,0.64,SLG | FTO | TiO2-c | TiO2-mp | ZrO2-mp | Perovskite | Carbon
+70,egitim,3,10.1021/jz501392m,13.1,1.019,17.8,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+70,holdout,2,10.1021/jz502009r,13.1,1.019,17.8,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+71,holdout,4,10.1002/cssc.201700973,13.2,0.99,19.5,0.68,SLG | FTO | TiO2-c | Perovskite | X51 | Ag
+71,holdout,4,10.1016/j.dyepig.2017.04.059,13.2,0.99,19.5,0.68,SLG | FTO | TiO2-c | Perovskite | X51 | Ag
+72,egitim,4,10.1002/ente.201600303,13.28,0.921,20.03,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+72,egitim,3,10.1039/c4cc06493c,13.28,0.921,20.03,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+73,egitim,1,10.1016/j.surfcoat.2018.09.072,13.3,0.99,22.6,0.59,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+73,egitim,4,10.1016/j.surfcoat.2019.07.010,13.3,0.99,22.6,0.59,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+74,holdout,1,10.1016/j.jpowsour.2017.05.007,13.31,1.0,18.74,0.71,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | BCP | Ag
+74,holdout,3,10.1039/c7ta02670f,13.31,1.0,18.74,0.71,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | BCP | Ag
+75,egitim,1,10.1016/j.orgel.2018.05.024,13.44,0.96,19.6,0.7040000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | B186 | Au
+75,egitim,2,10.1021/acs.jpcc.8b02141,13.44,0.96,19.6,0.7040000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | B186 | Au
+76,egitim,5,10.1039/c9ta04658e,13.53,1.03,17.02,0.77,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | BCP | Ag
+76,egitim,4,10.1039/c9ta06009j,13.53,1.03,17.02,0.77,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | BCP | Ag
+77,holdout,5,10.1016/j.apsusc.2017.04.153,13.65,1.012,19.17,0.7040000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+77,egitim,2,10.1016/j.jechem.2016.03.021,13.65,1.012,19.17,0.7040000000000001,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+78,egitim,5,10.1038/srep35994,13.7,0.99,20.7,0.67,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+78,egitim,5,10.1038/srep43979,13.7,0.99,20.7,0.67,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+79,egitim,4,10.1002/aenm.201401855,13.78,0.99,20.01,0.696,SLG | ITO | PolyTPD | Perovskite | PCBM-60 | C60 | BCP | Ag
+79,egitim,3,10.1002/aenm.201500436,13.78,0.99,20.01,0.696,SLG | ITO | PolyTPD | Perovskite | PCBM-60 | C60 | BCP | Ag
+80,egitim,3,10.1021/jz501392m,13.9,1.073,17.4,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+80,holdout,2,10.1021/jz502009r,13.9,1.073,17.4,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+81,holdout,5,10.1002/cssc.201700150,14.0,0.99,21.4,0.64,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Carbon
+81,egitim,5,10.1039/c7ta04569g,14.0,0.99,21.4,0.64,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Carbon
+82,egitim,2,10.1016/j.cej.2017.08.045,14.05,1.01,22.03,0.632,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+82,egitim,4,10.1016/j.electacta.2017.03.192,14.05,1.01,22.03,0.632,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | AgAl
+83,egitim,1,10.1016/j.electacta.2017.12.112,14.05,1.09,18.85,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+83,egitim,1,10.1021/acsami.6b04760,14.05,1.09,18.85,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+84,egitim,2,10.1002/adfm.201500335,14.13,0.9,22.59,0.695,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+84,holdout,4,10.1109/jphotov.2015.2455345,14.13,0.9,22.59,0.695,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Al
+85,holdout,4,10.1016/j.materresbull.2018.12.013,14.38,0.98,21.9,0.67,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+85,egitim,2,10.1016/j.matlet.2018.07.107,14.38,0.98,21.9,0.67,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+86,egitim,1,10.1016/j.surfcoat.2018.09.072,14.4,1.01,23.6,0.605,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+86,egitim,4,10.1016/j.surfcoat.2019.07.010,14.4,1.01,23.6,0.605,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+87,egitim,5,10.1016/j.solener.2017.06.026,14.5,1.12,18.1,0.72,SLG | ITO | PolyTPD | Perovskite | PCBM-60 | BCP | Ag
+87,egitim,1,10.1039/c6tc04510c,14.5,1.12,18.1,0.72,SLG | ITO | PolyTPD | Perovskite | PCBM-60 | BCP | Ag
+88,egitim,4,10.1007/s40843-017-9044-y,14.6,0.97,22.8,0.66,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+88,holdout,4,10.1021/acsami.6b07513,14.6,0.97,22.8,0.66,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Au
+89,egitim,1,10.1007/s12274-016-1054-5,14.7,0.95,21.2,0.72,SLG | ITO | PT | Perovskite | C60 | BCP | Ag
+89,holdout,2,10.1016/j.nanoen.2015.07.024,14.7,0.95,21.2,0.72,SLG | ITO | PT | Perovskite | C60 | BCP | Ag
+90,egitim,2,10.1038/s41598-019-57015-4,14.7,1.01,19.7,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+90,egitim,1,10.1039/c5cc06518f,14.7,1.01,19.7,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+91,egitim,2,10.1007/s00339-019-2866-4,14.99,1.06,21.0,0.67,SLG | ITO | PTAA | Perovskite | C60 | Ag
+91,egitim,4,10.1039/c8ta08306a,14.99,1.06,21.0,0.67,SLG | ITO | PTAA | Perovskite | C60 | Ag
+92,egitim,2,10.1039/c4ta05352d,15.0,1.0,20.61,0.725,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | PN4N | Al
+92,egitim,5,10.1039/c7ta90054f,15.0,1.0,20.61,0.725,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | PN4N | Al
+93,egitim,5,10.1002/chem.201603672,15.01,1.03,20.58,0.71,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+93,egitim,2,10.1002/chem.201605187,15.01,1.03,20.58,0.71,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+93,egitim,4,10.1038/ncomms7142,15.01,1.03,20.58,0.71,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+94,egitim,2,10.1039/c8cp04162h,15.09,0.95,20.56,0.638,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+94,egitim,5,10.1039/c8cp91904f,15.09,0.95,20.56,0.638,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+95,holdout,1,10.1016/j.nanoen.2018.04.012,15.1,1.03,21.25,0.69,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+95,egitim,1,10.1039/c7ra01430a,15.1,1.03,21.25,0.69,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+96,egitim,4,10.1007/s13233-020-8054-8,15.15,0.95,22.15,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+96,egitim,2,10.1016/j.optmat.2019.04.014,15.15,0.95,22.15,0.72,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+97,egitim,3,10.1002/admi.201500762,15.18,0.92,22.0,0.73,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | Al
+97,egitim,1,10.1117/12.2213249,15.18,0.92,22.0,0.73,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | C60 | Al
+98,egitim,5,10.1038/srep35994,15.3,1.0,22.3,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+98,egitim,5,10.1038/srep43979,15.3,1.0,22.3,0.69,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+99,egitim,3,10.1016/j.saa.2018.09.005,15.55,0.95,20.39,0.8029999999999999,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca | Al
+99,egitim,2,10.1016/j.solener.2017.03.005,15.55,0.95,20.39,0.8029999999999999,SLG | ITO | PEDOT:PSS | Perovskite | PCBM-60 | Ca | Al
+100,egitim,1,10.1016/j.surfcoat.2018.09.072,15.6,1.02,25.4,0.602,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+100,egitim,4,10.1016/j.surfcoat.2019.07.010,15.6,1.02,25.4,0.602,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+101,egitim,4,10.1038/ncomms15684,15.95,1.054,21.45,0.703,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+101,egitim,2,10.1039/c5ee02555a,15.95,1.054,21.45,0.703,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+102,egitim,5,10.1038/srep35994,16.0,0.99,23.9,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+102,egitim,5,10.1038/srep43979,16.0,0.99,23.9,0.68,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+103,egitim,1,10.1016/j.orgel.2018.05.024,16.1,1.01,20.83,0.765,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+103,egitim,2,10.1021/acs.jpcc.8b02141,16.1,1.01,20.83,0.765,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+104,holdout,4,10.1016/j.dyepig.2017.04.059,16.24,1.05,20.64,0.75,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+104,egitim,1,10.1039/c7cc04606e,16.24,1.05,20.64,0.75,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | Ag
+105,egitim,5,10.1002/adfm.201801654,16.8,1.04,21.8,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+105,egitim,3,10.1016/j.orgel.2017.01.038,16.8,1.04,21.8,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+106,holdout,4,10.1016/j.dyepig.2017.04.059,16.87,1.06,21.06,0.76,SLG | FTO | TiO2-c | Perovskite | JY5 | Ag
+106,egitim,1,10.1039/c7cc04606e,16.87,1.06,21.06,0.76,SLG | FTO | TiO2-c | Perovskite | JY5 | Ag
+107,egitim,4,10.1002/advs.201800568,17.2,1.1,21.07,0.745,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au
+107,holdout,4,10.1002/advs.201802223,17.2,1.1,21.07,0.745,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au
+108,holdout,4,10.1016/j.materresbull.2018.12.013,17.28,1.01,23.12,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+108,egitim,2,10.1016/j.matlet.2018.07.107,17.28,1.01,23.12,0.74,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Ag
+109,holdout,5,10.1002/solr.201800050,17.5,1.09,21.6,0.743,SLG | FTO | SnO2-c | Perovskite | Spiro-MeOTAD | Au
+109,egitim,3,10.1016/j.solener.2019.04.019,17.5,1.09,21.6,0.743,SLG | FTO | SnO2-c | Perovskite | Spiro-MeOTAD | Au
+110,egitim,1,10.1002/adma.201500048,17.6,1.1,20.5,0.78,SLG | FTO | TiO2-c | Perovskite | PTAA | Au
+110,egitim,2,10.1063/1.4960698,17.6,1.1,20.5,0.78,SLG | FTO | TiO2-c | Perovskite | PTAA | Au
+111,egitim,1,10.1016/j.orgel.2018.05.024,17.68,1.01,22.15,0.782,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+111,egitim,2,10.1021/acs.jpcc.8b02141,17.68,1.01,22.15,0.782,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+112,holdout,1,10.1016/j.dyepig.2018.08.056,18.61,1.1,22.91,0.738,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+112,holdout,1,10.1016/j.dyepig.2018.08.056,18.61,1.1,22.91,0.738,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+112,egitim,4,10.1016/j.inoche.2019.107701,18.61,1.1,22.91,0.738,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+112,egitim,4,10.1016/j.inoche.2019.107701,18.61,1.1,22.91,0.738,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+112,egitim,4,10.1016/j.inoche.2019.107701,18.61,1.1,22.91,0.738,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+113,egitim,1,10.1021/acs.jpcc.7b11010,18.67,1.02,24.05,0.7609999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+113,holdout,2,10.1021/acsami.8b10979,18.67,1.02,24.05,0.7609999999999999,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+114,egitim,4,10.1002/advs.201800568,18.73,1.11,22.96,0.736,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au
+114,holdout,4,10.1002/advs.201802223,18.73,1.11,22.96,0.736,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au
+115,egitim,1,10.1002/adma.201902222,19.18,1.09,22.8,0.77,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+115,holdout,3,10.1039/c7ta08204e,19.18,1.09,22.8,0.77,SLG | FTO | TiO2-c | Perovskite | Spiro-MeOTAD | MoO3 | Ag
+116,egitim,4,10.1007/s40820-019-0284-y,19.66,1.04,23.83,0.794,SLG | ITO | PTAA | Perovskite | C60 | BCP | Cu
+116,egitim,5,10.1007/s40820-019-0325-6,19.66,1.04,23.83,0.794,SLG | ITO | PTAA | Perovskite | C60 | BCP | Cu
+117,egitim,1,10.1016/j.nanoen.2016.03.020,20.8,1.16,24.6,0.73,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+117,egitim,1,10.1126/sciadv.1501170,20.8,1.16,24.6,0.73,SLG | FTO | TiO2-c | TiO2-mp | Perovskite | Spiro-MeOTAD | Au
+118,egitim,4,10.1002/advs.201800568,21.1,1.11,24.94,0.763,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au
+118,holdout,4,10.1002/advs.201802223,21.1,1.11,24.94,0.763,SLG | FTO | TiO2-c | Perovskite | PHPT-py | Au

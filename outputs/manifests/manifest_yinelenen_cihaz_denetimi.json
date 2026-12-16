@@ -1,0 +1,41 @@
+{
+  "stage": "yinelenen_cihaz_denetimi",
+  "timestamp_utc": "2026-12-16T08:05:37+00:00",
+  "seed": 42,
+  "target": "JV_default_PCE",
+  "group_col": "Ref_DOI_number",
+  "onehot_top_n": 15,
+  "versions": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "shap": "0.51.0"
+  },
+  "git": {
+    "commit": "c3610700c1846c562a80cbb960bb08a41b20f735",
+    "dirty": false
+  },
+  "metrics": {
+    "n_temiz": 41485,
+    "n_holdout": 8355,
+    "egitimde_esi_olan_holdout_kaydi": 49,
+    "girdi_sha256": {
+      "data/raw/Perovskite_database_content_all_data.csv": "da66a634e9106e58ce4d012558d468bc2f19b95987f149fb9c5d208d363ea67a",
+      "outputs/v4/best_model_holdout_predictions.csv": "94679ff14f8f3930f2de6ac958535cc1c987d82f2b3b1fdb2349626717243d1c"
+    }
+  },
+  "outputs": [
+    "outputs/robustness/yinelenen_cihaz_denetimi.json",
+    "outputs/robustness/yinelenen_cihaz_eslesmeleri.csv"
+  ],
+  "output_hashes": {
+    "outputs/robustness/yinelenen_cihaz_denetimi.json": "70647c63d6aef5ae28d1862e9c7defc3594c6e0bda405fc3611b4a745624b03f",
+    "outputs/robustness/yinelenen_cihaz_eslesmeleri.csv": "c6ac7b17b192bf7139965848b69d010db3e8551bee90a21d4ad8d6a4f3580bbb"
+  }
+}

@@ -4,16 +4,14 @@ Kullanilan kolonlar: PCE='JV_default_PCE', DOI='Ref_DOI_number', band_gap='band_
 ================================================================
 D7 — DOI GRUP-BOYUTU DAGILIMI
 ================================================================
-Kayit sayisi              : 41,485
+Kayit sayisi              : 41,485  (DOI'si olan: 41,284)
 Benzersiz DOI (grup)      : 7,352
-Grup basina ort. kayit    : 5.64
+Grup basina ort. kayit    : 5.62
 Medyan grup boyutu        : 4
 Ceyreklikler (50/75/90/95/99): {0.5: 4.0, 0.75: 7.0, 0.9: 11.0, 0.95: 14.0, 0.99: 26.0}
 En buyuk grup             : 127 kayit
 Tek-kayitlik grup (singleton): 681  (%9.3)
 En buyuk %1 grubun kapsadigi kayit payi: %7.1
-
--> Teze (4.1) cumle: 41.485 kayit 7.396 DOI'ye dagilmistir; medyan grup boyutu ~4, ortalama 5.6, en buyuk grup 127 kayit. (yukaridaki gercek sayilarla degistir)
 
 ================================================================
 D1 — INDIRGENEMEZ GURULTU TABANI -> TAVAN R2 / TABAN RMSE
@@ -28,7 +26,6 @@ PCE toplam varyansi (sigma^2_tot): 27.469  (std 5.241)
   ==> Taban RMSE (indirgenemez): 4.431 PCE puani
   ==> Taban RMSE (dof-duzeltmeli, tavan R2 ile tutarli): 4.451 PCE puani
   ==> Tavan R2 (homoskedastik varsayim): 0.279
-      (Tezdeki sonuc: RMSE 4.02, R2 0.413 — karsilastir.)
 
 [Kompozisyon+band gap]  (multi-DOI=True)
   Tekrar eden recete sayisi   : 460  (37,105 kayit)
@@ -38,7 +35,6 @@ PCE toplam varyansi (sigma^2_tot): 27.469  (std 5.241)
   ==> Taban RMSE (indirgenemez): 4.445 PCE puani
   ==> Taban RMSE (dof-duzeltmeli, tavan R2 ile tutarli): 4.473 PCE puani
   ==> Tavan R2 (homoskedastik varsayim): 0.272
-      (Tezdeki sonuc: RMSE 4.02, R2 0.413 — karsilastir.)
 
 [TUM ozellikler (74) = gercek tavan kestirimi]  (multi-DOI=True)
   Tekrar eden recete sayisi   : 1,248  (17,409 kayit)
@@ -48,7 +44,6 @@ PCE toplam varyansi (sigma^2_tot): 27.469  (std 5.241)
   ==> Taban RMSE (indirgenemez): 3.509 PCE puani
   ==> Taban RMSE (dof-duzeltmeli, tavan R2 ile tutarli): 3.642 PCE puani
   ==> Tavan R2 (homoskedastik varsayim): 0.517
-      (Tezdeki sonuc: RMSE 4.02, R2 0.413 — karsilastir.)
 
 NOT: 'Tavan R2', gurultunun veri genelinde sabit oldugu varsayimi altinda bir kestirimdir; recete tanimina ve multi-DOI sartina duyarlidir. Birden cok tanimi raporlamak en durust yaklasimdir.
 
@@ -62,7 +57,5 @@ Ortalama / std            : 1.611 / 0.124
 1.70-1.80 eV (tandem penceresi) payi : %2.0
 >=1.70 eV (genis-bant) payi          : %6.2
 >=1.70 eV payi (imputed dahil, referans): %4.7
-
--> 5.4 icin: 75. persentil 1.60 / 95. persentil 1.75 ise, egitim kutlesinin ~1.6 eV'de yogunlastigi ve tandem bolgesinin (>=1.70) yalnizca %6.2'unu kapsadigi yazilabilir.
 
 JSON yazildi: outputs/robustness/thesis_data_analysis.json
