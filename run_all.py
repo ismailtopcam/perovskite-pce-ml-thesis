@@ -3,7 +3,8 @@
 
 Kullanim:
   python run_all.py          # cekirdek hat (01-10)
-  python run_all.py --all    # + ek dogrulama/saglamlik betikleri (11-26 + thesis_data_analysis + thesis_figures)
+  python run_all.py --all    # + ek dogrulama/saglamlik betikleri (11-26), betimsel istatistik,
+                             #   ham veri DOI listesi ve tez sekilleri (asagidaki SON listesi)
   python run_thesis_audits.py  # kok-dizin saglamlik/provenans denetimleri (ayri calistirici)
 
 Her adim bir onceki adimin ciktilarina dayanir; bir adim basarisiz olursa
@@ -56,6 +57,17 @@ SUPP = [
     "26_alinmayan_alan_katkisi.py",
 ]
 
+# --all kosusunun son adimlari: (betik, argumanlar). Yollar depo kokune gorelidir; betik girdi
+# yolunu JSON'a oldugu gibi yazdigi icin mutlak yol verilmez.
+SON = [
+    ("thesis_data_analysis.py", ["data/processed/model_ready_dataset.csv",
+                                 "--out", "outputs/robustness/thesis_data_analysis.json",
+                                 "--txt", "outputs/robustness/thesis_data_analysis.txt"]),
+    ("ham_veri_doi_manifesti.py", []),
+    ("thesis_figures.py", []),
+    ("tez_sekilleri_ek.py", []),
+]
+
 
 def run(script: str, args: list[str] | None = None) -> None:
     cmd = [sys.executable, str(SCRIPTS / script)] + (args or [])
@@ -77,10 +89,9 @@ def main() -> None:
     for script in steps:
         run(script)
     if run_supp:
-        model_ready = ROOT / "data" / "processed" / "model_ready_dataset.csv"
-        run("thesis_data_analysis.py", [str(model_ready)])
-        run("thesis_figures.py")
-    n = len(steps) + (2 if run_supp else 0)
+        for script, args in SON:
+            run(script, args)
+    n = len(steps) + (len(SON) if run_supp else 0)
     print(
         f"\nTUM ADIMLAR BASARIYLA TAMAMLANDI "
         f"({time.time() - t0:.1f} s, {n} betik)."

@@ -4,13 +4,16 @@ Tez veri-boslugu analizi — D7 + D1 + C1(opsiyon)
 
 Calistirma:
     python3 thesis_data_analysis.py /yol/model_ready.csv
-    python3 thesis_data_analysis.py /yol/model_ready.csv --out outputs/robustness/thesis_data_analysis.json
-        (--out: D7/D1/C1 sonuclarini ek olarak JSON'a yazar; stdout ciktisi degismez)
+    python3 thesis_data_analysis.py /yol/model_ready.csv --out sonuc.json --txt sonuc.txt
+        (--out: D7/D1/C1 sonuclarini JSON'a, --txt: ekran ciktisini metin dosyasina da yazar.
+         Depodaki outputs/robustness/thesis_data_analysis.json ve .txt boyle uretilir;
+         bkz. run_all.py --all)
 
 Uretir:
-    D7  DOI grup-boyutu dagilimi (4.1'e tek cumle)
-    D1  Indirgenemez gurultu tabani -> tavan R2 / taban RMSE (5.1'i ampirik yapar)
-    C1  Band-gap dagilim quantile'lari (5.4 opsiyonel somutlastirma)
+    D7  DOI grup-boyutu dagilimi (tez Bolum 4.1). Grup istatistikleri DOI'si olan kayitlar
+        uzerinden hesaplanir; DOI'si eksik kayitlar hicbir gruba sayilmaz.
+    D1  Indirgenemez gurultu tabani -> tavan R2 / taban RMSE (tez Bolum 5.1, Tablo 5.1)
+    C1  Band-gap dagilim quantile'lari (tez Bolum 5.4)
 
 ML YOK — saf betimsel istatistik. Hicbir sayi uydurulmaz; yoksa kolon hatasi verir.
 
@@ -18,8 +21,11 @@ Taban RMSE iki bicimde verilir: sqrt(SS_w/n) (serbestlik derecesi duzeltmesiz) v
 sqrt(SS_w/(n-k)) (dof-duzeltmeli; tavan R2 ile ayni pooled varyanstan turer).
 """
 import argparse
+import contextlib
 import json
 import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -54,6 +60,21 @@ def _comp_cols(df, prefixes):
     return cols
 
 
+class _Kopya:
+    """Ekrana yazilani ayni anda bir metin dosyasina da yazar (--txt)."""
+
+    def __init__(self, *akislar):
+        self.akislar = akislar
+
+    def write(self, s):
+        for a in self.akislar:
+            a.write(s)
+
+    def flush(self):
+        for a in self.akislar:
+            a.flush()
+
+
 def section(t):
     print("\n" + "=" * 64 + f"\n{t}\n" + "=" * 64)
 
@@ -62,25 +83,24 @@ def d7_group_distribution(df, doi_col):
     section("D7 — DOI GRUP-BOYUTU DAGILIMI")
     sizes = df.groupby(doi_col).size()
     n_groups = sizes.shape[0]
+    n_doi = int(sizes.sum())   # gruplara giren kayit: yalnizca DOI'si olanlar (groupby NaN'i atar)
     q = sizes.quantile([.5, .75, .90, .95, .99]).round(2).to_dict()
     sings = int((sizes == 1).sum())
-    print(f"Kayit sayisi              : {len(df):,}")
+    print(f"Kayit sayisi              : {len(df):,}  (DOI'si olan: {n_doi:,})")
     print(f"Benzersiz DOI (grup)      : {n_groups:,}")
-    print(f"Grup basina ort. kayit    : {len(df)/n_groups:.2f}")
+    print(f"Grup basina ort. kayit    : {n_doi/n_groups:.2f}")
     print(f"Medyan grup boyutu        : {sizes.median():.0f}")
     print(f"Ceyreklikler (50/75/90/95/99): {q}")
     print(f"En buyuk grup             : {int(sizes.max()):,} kayit")
     print(f"Tek-kayitlik grup (singleton): {sings:,}  (%{100*sings/n_groups:.1f})")
-    top1 = 100 * sizes.sort_values(ascending=False).head(max(1, n_groups//100)).sum() / len(df)
+    top1 = 100 * sizes.sort_values(ascending=False).head(max(1, n_groups//100)).sum() / n_doi
     print(f"En buyuk %1 grubun kapsadigi kayit payi: %{top1:.1f}")
-    print("\n-> Teze (4.1) cumle: 41.485 kayit 7.396 DOI'ye dagilmistir; medyan grup "
-          "boyutu ~{:.0f}, ortalama {:.1f}, en buyuk grup {} kayit. (yukaridaki gercek "
-          "sayilarla degistir)".format(sizes.median(), len(df)/n_groups, int(sizes.max())))
     return {
         "doi_kolonu": doi_col,
         "n_kayit": int(len(df)),
+        "n_kayit_doi_olan": n_doi,
         "n_grup": int(n_groups),
-        "ortalama_grup_boyutu": round(len(df) / n_groups, 3),
+        "ortalama_grup_boyutu": round(n_doi / n_groups, 3),
         "medyan_grup_boyutu": float(sizes.median()),
         "ceyreklikler": {f"p{int(round(k*100))}": float(v) for k, v in q.items()},
         "maks_grup_boyutu": int(sizes.max()),
@@ -136,7 +156,6 @@ def d1_noise_floor(df, pce_col, doi_col, bg_col, comp_cols):
         print(f"  ==> Taban RMSE (indirgenemez): {rmse_floor:.3f} PCE puani")
         print(f"  ==> Taban RMSE (dof-duzeltmeli, tavan R2 ile tutarli): {rmse_floor_dof:.3f} PCE puani")
         print(f"  ==> Tavan R2 (homoskedastik varsayim): {r2_ceiling:.3f}")
-        print(f"      (Tezdeki sonuc: RMSE 4.02, R2 0.413 — karsilastir.)")
         results["receteler"].append({
             "id": key_id,
             "etiket": label,
@@ -209,9 +228,6 @@ def c1_bandgap(df, bg_col):
     if flag in df.columns:
         frac_wide_all = 100 * (full >= 1.70).mean()
         print(f">=1.70 eV payi (imputed dahil, referans): %{frac_wide_all:.1f}")
-    print("\n-> 5.4 icin: 75. persentil {:.2f} / 95. persentil {:.2f} ise, egitim "
-          "kutlesinin ~1.6 eV'de yogunlastigi ve tandem bolgesinin (>=1.70) yalnizca "
-          "%{:.1f}'unu kapsadigi yazilabilir.".format(q[0.75], q[0.95], frac_wide))
     return {
         "band_gap_kolonu": bg_col,
         "n_gozlemli": int(len(bg)),
@@ -228,13 +244,25 @@ def c1_bandgap(df, bg_col):
 
 def main():
     if len(sys.argv) < 2:
-        raise SystemExit("Kullanim: python3 thesis_data_analysis.py model_ready.csv [--out sonuc.json]")
+        raise SystemExit("Kullanim: python3 thesis_data_analysis.py model_ready.csv "
+                         "[--out sonuc.json] [--txt sonuc.txt]")
     ap = argparse.ArgumentParser(description="Tez veri-boslugu analizi (D7 + D1 + C1)")
     ap.add_argument("csv", help="model_ready.csv yolu")
     ap.add_argument("--out", default=None, metavar="JSON",
-                    help="D7/D1/C1 sonuclarini bu JSON dosyasina da yaz (stdout degismez)")
+                    help="D7/D1/C1 sonuclarini bu JSON dosyasina da yaz")
+    ap.add_argument("--txt", default=None, metavar="TXT",
+                    help="ekran ciktisini bu metin dosyasina da yaz")
     args = ap.parse_args()
-    path = args.csv
+    if not args.txt:
+        analiz(args.csv, args.out)
+        return
+    Path(args.txt).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.txt, "w", encoding="utf-8") as fh, contextlib.redirect_stdout(_Kopya(sys.stdout, fh)):
+        analiz(args.csv, args.out)
+    print(f"Metin yazildi: {args.txt}")
+
+
+def analiz(path, json_yolu=None):
     df = pd.read_csv(path)
     print(f"Yuklendi: {path}  ->  {df.shape[0]:,} satir x {df.shape[1]} kolon")
     out = {"girdi": {"dosya": path, "n_satir": int(df.shape[0]), "n_kolon": int(df.shape[1])}}
@@ -261,12 +289,11 @@ def main():
     else:
         section("C1"); print("band_gap kolonu yok -> atlandi.")
 
-    if args.out:
-        from pathlib import Path
-        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-        with open(args.out, "w", encoding="utf-8") as fh:
+    if json_yolu:
+        Path(json_yolu).parent.mkdir(parents=True, exist_ok=True)
+        with open(json_yolu, "w", encoding="utf-8") as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)
-        print(f"\nJSON yazildi: {args.out}")
+        print(f"\nJSON yazildi: {json_yolu}")
 
 
 if __name__ == "__main__":
